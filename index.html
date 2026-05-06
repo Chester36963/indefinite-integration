@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSE M2 不定積分完整教程 (升級版)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f4f8;
+      color: #1a202c;
+      font-size: 15px;
+      line-height: 1.7
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1a365d, #2b6cb0, #3182ce);
+      color: #fff;
+      padding: 36px 20px;
+      text-align: center
+    }
+
+    .hero h1 {
+      font-size: 2em;
+      margin-bottom: 6px
+    }
+
+    .hero p {
+      opacity: .9;
+      font-size: 1em
+    }
+
+    nav {
+      background: #1a365d;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      white-space: nowrap;
+      overflow-x: auto
+    }
+
+    nav a {
+      display: inline-block;
+      color: #bee3f8;
+      padding: 12px 14px;
+      font-size: .82em;
+      text-decoration: none;
+      transition: background .2s
+    }
+
+    nav a:hover,
+    nav a.active {
+      background: #2b6cb0;
+      color: #fff
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px
+    }
+
+    .sec {
+      background: #fff;
+      border-radius: 12px;
+      margin-bottom: 26px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+      overflow: hidden
+    }
+
+    .sh {
+      padding: 18px 22px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.1em;
+      font-weight: 700;
+      user-select: none
+    }
+
+    .sb {
+      padding: 0 22px 22px
+    }
+
+    .s0 .sh {
+      background: linear-gradient(90deg, #fff5f5, #fed7d7);
+      color: #742a2a
+    }
+
+    .s1 .sh {
+      background: linear-gradient(90deg, #e6fffa, #b2f5ea);
+      color: #234e52
+    }
+
+    .s2 .sh {
+      background: linear-gradient(90deg, #ebf8ff, #bee3f8);
+      color: #1a365d
+    }
+
+    .s3 .sh {
+      background: linear-gradient(90deg, #fffff0, #fefcbf);
+      color: #744210
+    }
+
+    .s4 .sh {
+      background: linear-gradient(90deg, #faf5ff, #e9d8fd);
+      color: #322659
+    }
+
+    .s5 .sh {
+      background: linear-gradient(90deg, #f0fff4, #c6f6d5);
+      color: #1c4532
+    }
+
+    .s6 .sh {
+      background: linear-gradient(90deg, #fff5f7, #fed7e2);
+      color: #521b41
+    }
+
+    .s7 .sh {
+      background: linear-gradient(90deg, #fffbeb, #feebc8);
+      color: #652b19
+    }
+
+    .s8 .sh {
+      background: linear-gradient(90deg, #e8f4f8, #c3dfe8);
+      color: #1a365d
+    }
+
+    /* Decision tree */
+    .dt-wrap {
+      overflow-x: auto;
+      padding: 10px 0
+    }
+
+    .dt-table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: .88em
+    }
+
+    .dt-table th {
+      background: #2b6cb0;
+      color: #fff;
+      padding: 10px 14px;
+      text-align: left;
+      border: 1px solid #bee3f8
+    }
+
+    .dt-table td {
+      padding: 9px 14px;
+      border: 1px solid #e2e8f0;
+      vertical-align: top
+    }
+
+    .dt-table tr:nth-child(even) td {
+      background: #f7fafc
+    }
+
+    .dt-table .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: .8em;
+      font-weight: 700;
+      margin-right: 4px
+    }
+
+    .t-basic {
+      background: #b2f5ea;
+      color: #234e52
+    }
+
+    .t-sub {
+      background: #bee3f8;
+      color: #1a365d
+    }
+
+    .t-parts {
+      background: #fefcbf;
+      color: #744210
+    }
+
+    .t-trig {
+      background: #e9d8fd;
+      color: #322659
+    }
+
+    .t-tsub {
+      background: #c6f6d5;
+      color: #1c4532
+    }
+
+    .t-pf {
+      background: #fed7e2;
+      color: #521b41
+    }
+
+    /* Theory */
+    .theory {
+      background: #fffbeb;
+      border: 1px solid #f6e05e;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 10px 0
+    }
+
+    .theory h3 {
+      color: #744210;
+      margin-bottom: 6px;
+      font-size: .95em
+    }
+
+    .key {
+      background: #fffaf0;
+      border: 2px solid #f6ad55;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 12px 0
+    }
+
+    .key h4 {
+      color: #c05621;
+      margin-bottom: 6px
+    }
+
+    .warn {
+      background: #fff5f5;
+      border: 2px solid #fc8181;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 12px 0
+    }
+
+    .warn h4 {
+      color: #c53030;
+      margin-bottom: 6px
+    }
+
+    /* Examples */
+    .eg {
+      background: #f0fff4;
+      border: 1px solid #9ae6b4;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 12px 0
+    }
+
+    .eg-t {
+      font-weight: 700;
+      color: #276749;
+      margin-bottom: 8px
+    }
+
+    .steps {
+      padding-left: 18px
+    }
+
+    .steps li {
+      margin: 5px 0
+    }
+
+    /* Formula */
+    .fbox {
+      background: #f7fafc;
+      border-left: 4px solid #3182ce;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 10px 0;
+      overflow-x: auto
+    }
+
+    .fgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+      margin: 10px 0
+    }
+
+    .fi {
+      background: #f7fafc;
+      border: 1px solid #bee3f8;
+      border-radius: 7px;
+      padding: 10px 14px
+    }
+
+    /* Problems */
+    .pgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 12px;
+      margin-top: 14px
+    }
+
+    .pc {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px
+    }
+
+    .pn {
+      display: inline-block;
+      background: #3182ce;
+      color: #fff;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      text-align: center;
+      line-height: 24px;
+      font-size: .78em;
+      font-weight: 700;
+      margin-right: 6px
+    }
+
+    .pn.e {
+      background: #38a169
+    }
+
+    .pn.m {
+      background: #d69e2e
+    }
+
+    .pn.h {
+      background: #e53e3e
+    }
+
+    .pn.p {
+      background: #805ad5
+    }
+
+    .tbtn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 12px;
+      background: #3182ce;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: .82em
+    }
+
+    .tbtn:hover {
+      background: #2c5282
+    }
+
+    .sol {
+      display: none;
+      background: #f7fafc;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: .9em;
+      line-height: 1.8
+    }
+
+    .sol .stag {
+      display: inline-block;
+      background: #ebf8ff;
+      color: #2b6cb0;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: .78em;
+      font-weight: 600;
+      margin-right: 5px
+    }
+
+    .sol .mtag {
+      display: inline-block;
+      background: #e9d8fd;
+      color: #553c9a;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: .78em;
+      font-weight: 600
+    }
+
+    .sol .ans {
+      background: #f0fff4;
+      border: 1px solid #9ae6b4;
+      border-radius: 5px;
+      padding: 8px 12px;
+      margin-top: 8px;
+      font-weight: 600
+    }
+
+    /* Past paper badge */
+    .pp-badge {
+      display: inline-block;
+      background: #2b6cb0;
+      color: #fff;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: .75em;
+      font-weight: 700;
+      margin-bottom: 6px
+    }
+
+    /* Sub headers */
+    h2.sub {
+      font-size: 1em;
+      color: #4a5568;
+      margin: 18px 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid #e2e8f0
+    }
+
+    h3.sub2 {
+      font-size: .95em;
+      color: #2d3748;
+      margin: 14px 0 8px;
+      font-weight: 700
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 10px;
+      font-size: .75em;
+      font-weight: 700;
+      margin-left: 6px
+    }
+
+    .be {
+      background: #c6f6d5;
+      color: #276749
+    }
+
+    .bm {
+      background: #fefcbf;
+      color: #744210
+    }
+
+    .bh {
+      background: #fed7d7;
+      color: #742a2a
+    }
+
+    hr.div {
+      border: none;
+      border-top: 2px solid #e2e8f0;
+      margin: 18px 0
+    }
+
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: .88em
+    }
+
+    .formula-table th {
+      background: #2b6cb0;
+      color: #fff;
+      padding: 9px 12px;
+      text-align: left
+    }
+
+    .formula-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top
+    }
+
+    .formula-table tr:nth-child(even) td {
+      background: #f7fafc
+    }
+
+    .flow-box {
+      border: 2px solid #3182ce;
+      border-radius: 8px;
+      padding: 10px 16px;
+      background: #ebf8ff;
+      margin: 6px 0;
+      font-size: .9em
+    }
+
+    .flow-arrow {
+      text-align: center;
+      font-size: 1.2em;
+      color: #3182ce;
+      margin: 2px 0
+    }
+
+    #scrollTop {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: #2b6cb0;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 1.2em;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+      z-index: 200;
+      display: none
+    }
+
+    .ci {
+      font-size: .8em;
+      transition: transform .3s
+    }
+
+    @media(max-width:600px) {
+      .hero h1 {
+        font-size: 1.4em
+      }
+
+      .fgrid,
+      .pgrid {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <h1>📐 DSE M2 不定積分完整教程（升級版）</h1>
+    <p>方法判斷指南 · 6大積分技巧 · 歷屆公開試真題 · 200+精選題目附完整詳解</p>
+  </div>
+
+  <nav id="mainNav">
+    <a href="#sec0">🗺 方法判斷</a>
+    <a href="#sec1">① 基本積分</a>
+    <a href="#sec2">② 換元法</a>
+    <a href="#sec3">③ 分部積分</a>
+    <a href="#sec4">④ 三角積分</a>
+    <a href="#sec5">⑤ 三角代換</a>
+    <a href="#sec6">⑥ 部分分式</a>
+    <a href="#sec7">📝 公開試真題</a>
+    <a href="#sec8">🏆 靈活挑戰題</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- ===== 0. METHOD DECISION GUIDE ===== -->
+    <div class="sec s0" id="sec0">
+      <div class="sh" onclick="tog0(this)">🗺️ 積分方法判斷指南（最重要！先看這裡） <span class="ci">▼</span></div>
+      <div class="sb">
+        <div class="theory">
+          <h3>老師提示：「識判斷用咩方法」比「識做」更重要</h3>
+          面對一條積分題，你的第一步永遠係「睇清楚被積函數的形態」，再決定用哪種方法。以下係完整判斷流程。
+        </div>
+
+        <h2 class="sub">Step 1 — 先化簡！（最容易忽略）</h2>
+        <div class="fbox">
+          在用任何技巧之前，先問自己：
+          ① 可以展開括號嗎？ ② 可以分拆分母嗎？ ③ 有三角恆等式可用嗎？④ 需要長除法嗎（分子次數≥分母）？
+          <br>很多「難題」其實化簡後就是基本積分！
+        </div>
+
+        <h2 class="sub">Step 2 — 主要方法判斷表</h2>
+        <div class="dt-wrap">
+          <table class="dt-table">
+            <tr>
+              <th>被積函數形態</th>
+              <th>應用方法</th>
+              <th>記憶口訣</th>
+              <th>典型例子</th>
+            </tr>
+            <tr>
+              <td>單一基本函數<br>（冪、指數、三角）</td>
+              <td><span class="tag t-basic">基本積分</span></td>
+              <td>直接套公式</td>
+              <td>\(\int x^n\,dx\)，\(\int e^x\,dx\)，\(\int\sin x\,dx\)</td>
+            </tr>
+            <tr>
+              <td>含「內外函數」結構<br>\(f(g(x))\cdot g'(x)\)（或差一常數倍）</td>
+              <td><span class="tag t-sub">換元法</span></td>
+              <td>「括號內令 u」<br>「根號下令 u」<br>「指數令 u」</td>
+              <td>\(\int(2x+1)^5\,dx\)，\(\int xe^{x^2}\,dx\)，\(\int\cos(\ln x)/x\,dx\)</td>
+            </tr>
+            <tr>
+              <td>兩個「不同類型」相乘<br>（代數×指數、代數×三角、代數×ln）</td>
+              <td><span class="tag t-parts">分部積分</span></td>
+              <td>LIATE 選 u<br>Log→反三角→代數→三角→指數</td>
+              <td>\(\int x e^x\,dx\)，\(\int x\cos x\,dx\)，\(\int x\ln x\,dx\)</td>
+            </tr>
+            <tr>
+              <td>純三角函數的冪次<br>\(\sin^p x\cos^k x\)，\(\tan^m x\sec^n x\)</td>
+              <td><span class="tag t-trig">三角積分</span></td>
+              <td>奇次留一個換元<br>偶次用半角公式<br>積化和差</td>
+              <td>\(\int\sin^3 x\cos^2 x\,dx\)，\(\int\tan^4 x\,dx\)</td>
+            </tr>
+            <tr>
+              <td>含根式 \(\sqrt{a^2-x^2}\)，\(\sqrt{a^2+x^2}\)，\(\sqrt{x^2-a^2}\)</td>
+              <td><span class="tag t-tsub">三角代換</span></td>
+              <td>
+                \(\sqrt{a^2-x^2}\)→令\(x=a\sin\theta\)<br>\(\sqrt{a^2+x^2}\)→令\(x=a\tan\theta\)<br>\(\sqrt{x^2-a^2}\)→令\(x=a\sec\theta\)
+              </td>
+              <td>\(\int\sqrt{9-x^2}\,dx\)，\(\int\frac{dx}{\sqrt{1+x^2}}\)</td>
+            </tr>
+            <tr>
+              <td>有理函數 \(\frac{P(x)}{Q(x)}\)<br>（分母可分解）</td>
+              <td><span class="tag t-pf">部分分式</span></td>
+              <td>先長除法（若deg P≥deg Q）<br>再分解分母，設待定係數</td>
+              <td>\(\int\frac{2x+1}{(x+1)(x-2)}\,dx\)，\(\int\frac{x^2}{x^2-1}\,dx\)</td>
+            </tr>
+          </table>
+        </div>
+
+        <h2 class="sub">Step 3 — 三角積分細分判斷</h2>
+        <div class="fgrid">
+          <div class="fi">
+            <b>\(\int\sin^p x\cos^k x\,dx\)</b><br>
+            ① \(p\) 奇數 → 令 \(u=\cos x\)，留 \(\sin x\,dx\)<br>
+            ② \(k\) 奇數 → 令 \(u=\sin x\)，留 \(\cos x\,dx\)<br>
+            ③ \(p,k\) 均偶 → 用半角公式展開<br>
+            ④ 利用 \(\sin^2+\cos^2=1\) 轉換
+          </div>
+          <div class="fi">
+            <b>\(\int\tan^m x\sec^n x\,dx\)</b><br>
+            ① \(n\) 偶數 → 令 \(u=\tan x\)，留 \(\sec^2 x\,dx\)<br>
+            ② \(m\) 奇數 → 令 \(u=\sec x\)，留 \(\sec x\tan x\,dx\)<br>
+            ③ \(m\) 偶 \(n\) 奇 → 分部積分<br>
+            ④ 利用 \(\tan^2 x=\sec^2 x-1\) 轉換
+          </div>
+          <div class="fi">
+            <b>積化和差型</b><br>
+            \(\sin mx\cos nx\) → \(\frac{1}{2}[\sin(m{+}n)x+\sin(m{-}n)x]\)<br>
+            \(\sin mx\sin nx\) → \(\frac{1}{2}[\cos(m{-}n)x-\cos(m{+}n)x]\)<br>
+            \(\cos mx\cos nx\) → \(\frac{1}{2}[\cos(m{+}n)x+\cos(m{-}n)x]\)
+          </div>
+        </div>
+
+        <h2 class="sub">Step 4 — 特殊情況辨認</h2>
+        <table class="formula-table">
+          <tr>
+            <th>見到這種形態…</th>
+            <th>立即想到…</th>
+          </tr>
+          <tr>
+            <td>\(\int f'(x)/f(x)\,dx\)</td>
+            <td>\(\ln|f(x)|+C\)（分子是分母的導數）</td>
+          </tr>
+          <tr>
+            <td>\(\int f'(x)\cdot e^{f(x)}\,dx\)</td>
+            <td>\(e^{f(x)}+C\)（指數的換元）</td>
+          </tr>
+          <tr>
+            <td>\(\int[\text{含 }\ln x]\,dx\) 中找不到 \(1/x\)</td>
+            <td>分部積分，令 \(u=\ln x\)</td>
+          </tr>
+          <tr>
+            <td>\(\int[\text{含 arctan 或 arcsin}]\,dx\)</td>
+            <td>分部積分，令 \(u=\) 反三角函數</td>
+          </tr>
+          <tr>
+            <td>\(\int e^{ax}\sin bx\,dx\) 或 \(\int e^{ax}\cos bx\,dx\)</td>
+            <td>分部積分兩次，循環解方程</td>
+          </tr>
+          <tr>
+            <td>分母含 \(a^2+x^2\) 但分子非 \(x\)</td>
+            <td>\(\frac{1}{a}\arctan\frac{x}{a}+C\)（套公式）</td>
+          </tr>
+          <tr>
+            <td>分母含 \(\sqrt{a^2-x^2}\) 但分子非 \(x\)</td>
+            <td>\(\arcsin\frac{x}{a}+C\)（套公式）</td>
+          </tr>
+          <tr>
+            <td>分子次數 ≥ 分母</td>
+            <td>先做長除法！</td>
+          </tr>
+        </table>
+
+        <div class="warn">
+          <h4>⚠️ 常見錯誤提示</h4>
+          ① \(\int x\cdot e^{x^2}\,dx\) 不是分部積分！是換元法（令 \(u=x^2\)）——有 \(x\,dx\) 出現就先想換元<br>
+          ② \(\int\ln x\,dx\) 不能直接套公式，要分部積分（令 \(u=\ln x\)，\(dv=dx\)）<br>
+          ③ \(\int\frac{2x}{x^2+1}\,dx=\ln(x^2+1)+C\)，但 \(\int\frac{1}{x^2+1}\,dx=\arctan x+C\)，兩者不同！<br>
+          ④ 換元後記得把答案回代成原來的變數<br>
+          ⑤ 積分常數 \(C\) 絕不能省略（公開試會扣分）
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 1. BASIC INTEGRATION ===== -->
+    <div class="sec s1" id="sec1">
+      <div class="sh" onclick="tog0(this)">① 基本積分 <span class="ci">▼</span></div>
+      <div class="sb">
+        <div class="theory">
+          <h3>核心思維：化簡 → 套公式 → 逐項積分</h3>
+          先用代數方法化簡被積函數（展開、分拆分母、長除法），再逐項套用基本公式。
+        </div>
+        <h2 class="sub">必記基本公式</h2>
+        <div class="fgrid">
+          <div class="fi">\(\int k\,dx=kx+C\)</div>
+          <div class="fi">\(\int x^n\,dx=\dfrac{x^{n+1}}{n+1}+C\quad(n\neq-1)\)</div>
+          <div class="fi">\(\int\frac{1}{x}\,dx=\ln|x|+C\)</div>
+          <div class="fi">\(\int e^x\,dx=e^x+C\)</div>
+          <div class="fi">\(\int a^x\,dx=\dfrac{a^x}{\ln a}+C\)</div>
+          <div class="fi">\(\int\cos x\,dx=\sin x+C\)</div>
+          <div class="fi">\(\int\sin x\,dx=-\cos x+C\)</div>
+          <div class="fi">\(\int\sec^2 x\,dx=\tan x+C\)</div>
+          <div class="fi">\(\int\csc^2 x\,dx=-\cot x+C\)</div>
+          <div class="fi">\(\int\sec x\tan x\,dx=\sec x+C\)</div>
+          <div class="fi">\(\int\csc x\cot x\,dx=-\csc x+C\)</div>
+          <div class="fi">\(\int\tan x\,dx=-\ln|\cos x|+C\)</div>
+        </div>
+
+        <div class="eg">
+          <div class="eg-t">📌 例題 1：需先展開</div>
+          求 \(\int(x+2)(x-3)\,dx\)
+          <ol class="steps">
+            <li>展開：\(x^2-x-6\)</li>
+            <li>\(\displaystyle=\frac{x^3}{3}-\frac{x^2}{2}-6x+C\)</li>
+          </ol>
+        </div>
+        <div class="eg">
+          <div class="eg-t">📌 例題 2：需先分拆分母</div>
+          求 \(\int\dfrac{x^3+2x-1}{x^2}\,dx\)
+          <ol class="steps">
+            <li>分拆：\(\dfrac{x^3}{x^2}+\dfrac{2x}{x^2}-\dfrac{1}{x^2}=x+\dfrac{2}{x}-x^{-2}\)</li>
+            <li>\(\displaystyle=\frac{x^2}{2}+2\ln|x|+\frac{1}{x}+C\)</li>
+          </ol>
+        </div>
+        <div class="eg">
+          <div class="eg-t">📌 例題 3：用三角恆等式</div>
+          求 \(\int\tan^2 x\,dx\)
+          <ol class="steps">
+            <li>用 \(\tan^2 x=\sec^2 x-1\)：\(\int(\sec^2 x-1)\,dx\)</li>
+            <li>\(=\tan x-x+C\)</li>
+          </ol>
+        </div>
+        <div class="eg">
+          <div class="eg-t">📌 例題 4：長除法（分子次數≥分母）</div>
+          求 \(\int\dfrac{x^2+1}{x+1}\,dx\)
+          <ol class="steps">
+            <li>長除法：\(\dfrac{x^2+1}{x+1}=x-1+\dfrac{2}{x+1}\)</li>
+            <li>\(\displaystyle=\frac{x^2}{2}-x+2\ln|x+1|+C\)</li>
+          </ol>
+        </div>
+
+        <h2 class="sub">🟢 基礎練習 <span class="badge be">Easy</span></h2>
+        <div class="pgrid">
+          <div class="pc"><span class="pn e">1</span>\(\int 5x^4\,dx\)
+            <button class="tbtn" onclick="tog(this)">答案</button>
+            <div class="sol"><span class="stag">解法</span>套冪公式<br><span class="ans">\(x^5+C\)</span></div>
+          </div>
+          <div class="pc"><span class="pn e">2</span>\(\int(3x^2-4x+7)\,dx\)
+            <button class="tbtn" onclick="tog(this)">答案</button>
+            <div class="sol"><span class="ans">\(x^3-2x^2+7x+C\)</span></div>
+          </div>
+          <div class="pc"><span class="pn e">3</span>\(\int\dfrac{1}{\sqrt{x}}\,dx\)
+            <button class="tbtn" onclick="tog(this)">答案</button>
+            <div class="sol"><span class="stag">解法</span>\(=\int x^{-1/2}\,dx\)<br><span
+                class="ans">\(2\sqrt{x}+C\)</span></div>
+          </div>
+          <div class="pc"><span class="pn e">4</span>\(\int(2e^x-3\sin x)\,dx\)
+            <button class="tbtn" onclick="tog(this)">答案</button>
+            <div class="sol"><span class="ans">\(2e^x+3\cos x+C\)</span></div>
+          </div>
+          <div class="pc"><span class="pn e">5</span>\(\int(x+1)^2\,dx\)
+            <button class="tbtn" onclick="tog(this)">答案</button>
+            <div class="sol"><span class="stag">解法</span>展開：\(x^2+2x+1\)<br><span
+                class="ans">\(\dfrac{x^3}{3}+x^2+x+C\)</span></div>
+          </div>
+          <div class="pc"><span class="pn e">6</span>\(\int\dfrac{x^2-4}{x+2}\,dx\)</div>
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>因式：\(\dfrac{(x-2)(x+2)}{x+2}=x-2\)<br><span
+              class="ans">\(\dfrac{x^2}{2}-2x+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn e">7</span>\(\int\cot^2 x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>\(\cot^2 x=\csc^2 x-1\)<br><span class="ans">\(-\cot
+              x-x+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn e">8</span>\(\int\sec x(\sec x+\tan x)\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>展開：\(\sec^2 x+\sec x\tan x\)<br><span class="ans">\(\tan x+\sec
+              x+C\)</span></div>
+        </div>
+      </div>
+
+      <h2 class="sub">🟡 進階練習 <span class="badge bm">Medium</span></h2>
+      <div class="pgrid">
+        <div class="pc"><span class="pn m">9</span>\(\int\dfrac{x^4+3x^2-1}{x^2}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>分拆：\(x^2+3-x^{-2}\)<br><span
+              class="ans">\(\dfrac{x^3}{3}+3x+\dfrac{1}{x}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">10</span>\(\int\left(\sqrt{x}+\dfrac{1}{\sqrt{x}}\right)^2\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>展開：\(x+2+x^{-1}\)<br><span
+              class="ans">\(\dfrac{x^2}{2}+2x+\ln|x|+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">11</span>\(\int\dfrac{\sin^2 x+\cos^2 x+1}{\cos^2 x}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>分子用 \(\sin^2+\cos^2=1\)，得 \(2/\cos^2 x=2\sec^2 x\)<br><span
+              class="ans">\(2\tan x+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">12</span>\(\int\dfrac{x^3-2x^2+x-5}{x-2}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法（長除法）</span>
+            \(\dfrac{x^3-2x^2+x-5}{x-2}=x^2+1-\dfrac{3}{x-2}\)<br>
+            驗算：\(x^2(x-2)+x-2-3=x^3-2x^2+x-2-3=x^3-2x^2+x-5\) ✓<br>
+            <span class="ans">\(\dfrac{x^3}{3}+x-3\ln|x-2|+C\)</span>
+          </div>
+        </div>
+        <div class="pc"><span class="pn m">13</span>\(\int\dfrac{(x+1)^3}{x^2}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>展開
+            \((x+1)^3=x^3+3x^2+3x+1\)<br>分拆：\(x+3+\dfrac{3}{x}+x^{-2}\)<br><span
+              class="ans">\(\dfrac{x^2}{2}+3x+3\ln|x|-\dfrac{1}{x}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">14</span>\(\int\dfrac{x^4+1}{x^2+1}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法（長除法）</span>\(x^4+1=(x^2+1)(x^2-1)+2\)<br>所以商
+            \(=x^2-1+\dfrac{2}{x^2+1}\)<br><span class="ans">\(\dfrac{x^3}{3}-x+2\arctan x+C\)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 2. SUBSTITUTION ===== -->
+  <div class="sec s2" id="sec2">
+    <div class="sh" onclick="tog0(this)">② 換元法（Substitution） <span class="ci">▼</span></div>
+    <div class="sb">
+      <div class="theory">
+        <h3>核心公式</h3>
+        若 \(u=g(x)\)，則 \(du=g'(x)\,dx\)，\(\displaystyle\int f(g(x))g'(x)\,dx=\int f(u)\,du\)
+      </div>
+      <div class="key">
+        <h4>💡 三步法</h4>
+        ① 找「內函數」令為 \(u\)（括號、根號、指數、ln的真數）<br>
+        ② 求 \(du\)，調整係數<br>
+        ③ 積分後回代 \(x\)<br>
+        <b>如果換元後出現多餘的 \(x\)</b>，從 \(u=g(x)\) 反解 \(x=\ldots\) 代入！
+      </div>
+
+      <div class="eg">
+        <div class="eg-t">📌 例題 1：基本換元</div>
+        求 \(\int(3x-2)^7\,dx\)
+        <ol class="steps">
+          <li>令 \(u=3x-2\)，\(du=3\,dx\)，即 \(dx=du/3\)</li>
+          <li>\(=\int u^7\cdot\dfrac{du}{3}=\dfrac{u^8}{24}+C=\dfrac{(3x-2)^8}{24}+C\)</li>
+        </ol>
+      </div>
+      <div class="eg">
+        <div class="eg-t">📌 例題 2：需回代 \(x\)（重要！）</div>
+        求 \(\int 4x\sqrt{2x-1}\,dx\)
+        <ol class="steps">
+          <li>令 \(u=2x-1\)，\(x=\dfrac{u+1}{2}\)，\(4x=2(u+1)\)，\(dx=\dfrac{du}{2}\)</li>
+          <li>\(=\int 2(u+1)\sqrt{u}\cdot\dfrac{du}{2}=\int(u^{3/2}+u^{1/2})\,du\)</li>
+          <li>\(=\dfrac{2}{5}u^{5/2}+\dfrac{2}{3}u^{3/2}+C=\dfrac{2}{5}(2x-1)^{5/2}+\dfrac{2}{3}(2x-1)^{3/2}+C\)</li>
+        </ol>
+      </div>
+      <div class="eg">
+        <div class="eg-t">📌 例題 3：分子是分母導數的常數倍</div>
+        求 \(\int\dfrac{x}{x^2+3}\,dx\)
+        <ol class="steps">
+          <li>令 \(u=x^2+3\)，\(du=2x\,dx\)，\(x\,dx=du/2\)</li>
+          <li>\(=\int\dfrac{1}{u}\cdot\dfrac{du}{2}=\dfrac{1}{2}\ln|u|+C=\dfrac{1}{2}\ln(x^2+3)+C\)</li>
+        </ol>
+      </div>
+
+      <h2 class="sub">🟢 基礎換元 <span class="badge be">Easy</span></h2>
+      <div class="pgrid">
+        <div class="pc"><span class="pn e">1</span>\(\int(5x+1)^6\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>令 \(u=5x+1\)，\(du=5\,dx\)<br><span
+              class="ans">\(\dfrac{(5x+1)^7}{35}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn e">2</span>\(\int\cos(3x-1)\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>令 \(u=3x-1\)，\(du=3\,dx\)<br><span
+              class="ans">\(\dfrac{1}{3}\sin(3x-1)+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn e">3</span>\(\int e^{-3x}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="ans">\(-\dfrac{1}{3}e^{-3x}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn e">4</span>\(\int x^2(x^3+1)^4\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>令 \(u=x^3+1\)，\(du=3x^2\,dx\)<br><span
+              class="ans">\(\dfrac{(x^3+1)^5}{15}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn e">5</span>\(\int\dfrac{2x}{x^2+5}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>分子是分母導數：令 \(u=x^2+5\)<br><span
+              class="ans">\(\ln(x^2+5)+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn e">6</span>\(\int xe^{x^2}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>令 \(u=x^2\)，\(du=2x\,dx\)<br><span
+              class="ans">\(\dfrac{1}{2}e^{x^2}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn e">7</span>\(\int\dfrac{(\ln x)^2}{x}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>令 \(u=\ln x\)，\(du=dx/x\)<br><span class="ans">\(\dfrac{(\ln
+              x)^3}{3}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn e">8</span>\(\int\sin^4 x\cos x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>令 \(u=\sin x\)，\(du=\cos x\,dx\)<br><span
+              class="ans">\(\dfrac{\sin^5 x}{5}+C\)</span></div>
+        </div>
+      </div>
+
+      <h2 class="sub">🟡 進階換元 <span class="badge bm">Medium</span></h2>
+      <div class="pgrid">
+        <div class="pc"><span class="pn m">9</span>\(\int\dfrac{x}{\sqrt{x+1}}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>令 \(u=x+1\)，\(x=u-1\)，\(dx=du\)<br>
+            \(=\int\dfrac{u-1}{\sqrt{u}}\,du=\int(u^{1/2}-u^{-1/2})\,du\)<br><span
+              class="ans">\(\dfrac{2}{3}(x+1)^{3/2}-2\sqrt{x+1}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">10</span>\(\int x^3(x^2+1)^5\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>令 \(u=x^2+1\)，\(x^2=u-1\)，\(x^3dx=x^2\cdot xdx=(u-1)\cdot
+            du/2\)<br>
+            \(=\dfrac{1}{2}\int(u-1)u^5\,du=\dfrac{1}{2}\left[\dfrac{u^7}{7}-\dfrac{u^6}{6}\right]+C\)<br>
+            <span class="ans">\(\dfrac{(x^2+1)^7}{14}-\dfrac{(x^2+1)^6}{12}+C\)</span>
+          </div>
+        </div>
+        <div class="pc"><span class="pn m">11</span>\(\int\dfrac{e^x-e^{-x}}{e^x+e^{-x}}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>分子是分母導數，令 \(u=e^x+e^{-x}\)<br><span
+              class="ans">\(\ln(e^x+e^{-x})+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">12</span>\(\int e^{\sin x}\cos x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>令 \(u=\sin x\)，\(du=\cos x\,dx\)<br><span class="ans">\(e^{\sin
+              x}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">13</span>\(\int x^3e^{x^2}\,dx\)（注意：\(x^3=x^2\cdot x\)）
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>令 \(u=x^2\)，\(du=2x\,dx\)，\(x^2=u\)<br>
+            \(=\dfrac{1}{2}\int ue^u\,du\)（再用分部積分）\(=\dfrac{1}{2}(u-1)e^u+C\)<br>
+            <span class="ans">\(\dfrac{1}{2}(x^2-1)e^{x^2}+C\)</span>
+          </div>
+        </div>
+        <div class="pc"><span class="pn m">14</span>\(\int\cos\sqrt{x}\cdot\dfrac{1}{\sqrt{x}}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>令 \(u=\sqrt{x}\)，\(du=\dfrac{1}{2\sqrt{x}}dx\)，即
+            \(\dfrac{dx}{\sqrt{x}}=2\,du\)<br>
+            \(=2\int\cos u\,du\)<br><span class="ans">\(2\sin\sqrt{x}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">15</span>\(\int x\sqrt{1-x^2}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>令 \(u=1-x^2\)，\(du=-2x\,dx\)<br>
+            \(=-\dfrac{1}{2}\int u^{1/2}\,du\)<br><span class="ans">\(-\dfrac{1}{3}(1-x^2)^{3/2}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">16</span>\(\int\dfrac{1}{x\ln x}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>令 \(u=\ln x\)，\(du=dx/x\)<br><span class="ans">\(\ln|\ln
+              x|+C\)</span></div>
+        </div>
+      </div>
+
+      <h2 class="sub">🔴 挑戰換元 <span class="badge bh">Hard</span></h2>
+      <div class="pgrid">
+        <div class="pc"><span class="pn h">17</span>\(\int\dfrac{1}{\sqrt{x}+\sqrt[3]{x}}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">共同次方換元</span><br>
+            令 \(x=t^6\)（LCM(2,3)=6），\(dx=6t^5\,dt\)<br>
+            \(\sqrt{x}=t^3\)，\(\sqrt[3]{x}=t^2\)<br>
+            \(=\int\dfrac{6t^5}{t^3+t^2}\,dt=6\int\dfrac{t^3}{t+1}\,dt\)<br>
+            長除法：\(\dfrac{t^3}{t+1}=t^2-t+1-\dfrac{1}{t+1}\)<br>
+            \(=6\left[\dfrac{t^3}{3}-\dfrac{t^2}{2}+t-\ln|t+1|\right]+C\)<br>
+            <span class="ans">\(2x^{1/2}-3x^{1/3}+6x^{1/6}-6\ln(x^{1/6}+1)+C\)</span>
+          </div>
+        </div>
+        <div class="pc"><span class="pn h">18</span>\(\int\dfrac{e^{2x}}{\sqrt{e^x+1}}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>令 \(u=e^x+1\)，\(e^x=u-1\)，\(du=e^x\,dx\)<br>
+            \(e^{2x}=e^x\cdot e^x=(u-1)e^x\)<br>
+            \(=\int\dfrac{(u-1)e^x}{\sqrt{u}}\cdot\dfrac{du}{e^x}=\int\dfrac{u-1}{\sqrt{u}}\,du\)<br>
+            \(=\int(u^{1/2}-u^{-1/2})\,du\)<br>
+            <span class="ans">\(\dfrac{2}{3}(e^x+1)^{3/2}-2\sqrt{e^x+1}+C\)</span>
+          </div>
+        </div>
+        <div class="pc"><span class="pn h">19</span>\(\int\dfrac{\cos x}{\sin^2 x+4\sin x+3}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">換元+部分分式</span><br>
+            令 \(u=\sin x\)，\(du=\cos x\,dx\)<br>
+            \(=\int\dfrac{du}{u^2+4u+3}=\int\dfrac{du}{(u+1)(u+3)}\)<br>
+            部分分式：\(=\dfrac{1/2}{u+1}-\dfrac{1/2}{u+3}\)<br>
+            <span class="ans">\(\dfrac{1}{2}\ln\left|\dfrac{\sin x+1}{\sin x+3}\right|+C\)</span>
+          </div>
+        </div>
+        <div class="pc"><span class="pn h">20</span>\(\int x^3\sqrt{4x^2-1}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>令 \(u=4x^2-1\)，\(du=8x\,dx\)，\(x^2=\dfrac{u+1}{4}\)<br>
+            \(x^3\,dx=x^2\cdot x\,dx=\dfrac{u+1}{4}\cdot\dfrac{du}{8}=\dfrac{(u+1)\,du}{32}\)<br>
+            \(=\dfrac{1}{32}\int(u+1)u^{1/2}\,du=\dfrac{1}{32}\left[\dfrac{2u^{5/2}}{5}+\dfrac{2u^{3/2}}{3}\right]+C\)<br>
+            <span class="ans">\(\dfrac{(4x^2-1)^{5/2}}{80}+\dfrac{(4x^2-1)^{3/2}}{48}+C\)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 3. INTEGRATION BY PARTS ===== -->
+  <div class="sec s3" id="sec3">
+    <div class="sh" onclick="tog0(this)">③ 分部積分（Integration by Parts） <span class="ci">▼</span></div>
+    <div class="sb">
+      <div class="theory">
+        <h3>公式</h3>
+        \[\int u\,dv=uv-\int v\,du\]
+      </div>
+      <div class="key">
+        <h4>💡 LIATE 選 u 優先順序（愈前愈優先選為 u）</h4>
+        <b>L</b>ogarithm（對數）→ <b>I</b>nverse Trig（反三角）→ <b>A</b>lgebraic（代數/多項式）→ <b>T</b>rigonometric（三角）→
+        <b>E</b>xponential（指數）<br>
+        原因：排前的函數微分後會「變簡單」；排後的積分後不變複雜。
+      </div>
+      <div class="key">
+        <h4>💡 D-I 表法（多次分部積分的神器）</h4>
+        左列（D）對 \(u\) 不斷微分，右列（I）對 \(dv\) 不斷積分，沿對角線交替相乘（+−+−…）相加即可。
+      </div>
+
+      <div class="eg">
+        <div class="eg-t">📌 例題 1：D-I 表法</div>
+        求 \(\int x^2e^{3x}\,dx\)
+        <table class="formula-table" style="max-width:260px;margin:8px 0">
+          <tr>
+            <th>符號</th>
+            <th>D（微分）</th>
+            <th>I（積分）</th>
+          </tr>
+          <tr>
+            <td>+</td>
+            <td>\(x^2\)</td>
+            <td>\(e^{3x}\)</td>
+          </tr>
+          <tr>
+            <td>−</td>
+            <td>\(2x\)</td>
+            <td>\(\frac{1}{3}e^{3x}\)</td>
+          </tr>
+          <tr>
+            <td>+</td>
+            <td>\(2\)</td>
+            <td>\(\frac{1}{9}e^{3x}\)</td>
+          </tr>
+          <tr>
+            <td>−</td>
+            <td>\(0\)</td>
+            <td>\(\frac{1}{27}e^{3x}\)</td>
+          </tr>
+        </table>
+        答案：\(\dfrac{x^2}{3}e^{3x}-\dfrac{2x}{9}e^{3x}+\dfrac{2}{27}e^{3x}+C\)
+      </div>
+      <div class="eg">
+        <div class="eg-t">📌 例題 2：循環型（兩次分部後解方程）</div>
+        求 \(I=\int e^x\sin x\,dx\)
+        <ol class="steps">
+          <li>\(u=\sin x\)，\(dv=e^x\,dx\)：\(I=e^x\sin x-\int e^x\cos x\,dx\)</li>
+          <li>\(u=\cos x\)，\(dv=e^x\,dx\)：\(\int e^x\cos x\,dx=e^x\cos x+\int e^x\sin x\,dx=e^x\cos x+I\)</li>
+          <li>代回：\(I=e^x\sin x-(e^x\cos x+I)\)，\(2I=e^x(\sin x-\cos x)\)</li>
+          <li>\(I=\dfrac{e^x(\sin x-\cos x)}{2}+C\)</li>
+        </ol>
+      </div>
+      <div class="eg">
+        <div class="eg-t">📌 例題 3：只有 ln x（特殊）</div>
+        求 \(\int\ln x\,dx\)
+        <ol class="steps">
+          <li>令 \(u=\ln x\)，\(dv=dx\)，\(v=x\)，\(du=dx/x\)</li>
+          <li>\(=x\ln x-\int x\cdot\dfrac{1}{x}\,dx=x\ln x-x+C\)</li>
+        </ol>
+      </div>
+
+      <h2 class="sub">練習題</h2>
+      <div class="pgrid">
+        <div class="pc"><span class="pn e">1</span>\(\int xe^x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">LIATE</span>u=x，dv=e^x dx<br><span class="ans">\((x-1)e^x+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn e">2</span>\(\int x\sin x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">LIATE</span>u=x，dv=sinx dx，v=−cosx<br><span class="ans">\(-x\cos x+\sin
+              x+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn e">3</span>\(\int x\ln x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">LIATE</span>u=lnx，dv=x dx，v=x²/2<br>
+            \(=\dfrac{x^2}{2}\ln x-\dfrac{1}{2}\int x\,dx\)<br><span class="ans">\(\dfrac{x^2}{2}\ln
+              x-\dfrac{x^2}{4}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn e">4</span>\(\int xe^{-x}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">LIATE</span>u=x，dv=e^{-x}dx，v=−e^{-x}<br>
+            \(=-xe^{-x}+\int e^{-x}\,dx=-xe^{-x}-e^{-x}+C\)<br><span class="ans">\(-(x+1)e^{-x}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">5</span>\(\int x^2\sin x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">DI 表</span><br>
+            D: \(x^2\to2x\to2\to0\)；I: \(\sin x\to-\cos x\to-\sin x\to\cos x\)<br>
+            \(-x^2\cos x+2x\sin x+2\cos x+C\)<br><span class="ans">\(-x^2\cos x+2x\sin x+2\cos x+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">6</span>\(\int x^3\ln x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">LIATE</span>u=lnx，dv=x³dx，v=x⁴/4<br>
+            \(=\dfrac{x^4}{4}\ln x-\dfrac{1}{4}\int x^3\,dx\)<br><span class="ans">\(\dfrac{x^4}{4}\ln
+              x-\dfrac{x^4}{16}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">7</span>\(\int e^x\cos x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">循環型</span>設 \(I=\int e^x\cos x\,dx\)<br>
+            兩次分部後得 \(2I=e^x(\sin x+\cos x)\)<br><span class="ans">\(\dfrac{e^x(\sin x+\cos x)}{2}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">8</span>\(\int\arctan x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">LIATE</span>u=arctan x，dv=dx，du=dx/(1+x²)<br>
+            \(=x\arctan x-\int\dfrac{x}{1+x^2}\,dx\)，後者換元得 \(\dfrac{1}{2}\ln(1+x^2)\)<br><span class="ans">\(x\arctan
+              x-\dfrac{1}{2}\ln(1+x^2)+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">9</span>\(\int e^{2x}\sin x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">循環型</span>設 \(I=\int e^{2x}\sin x\,dx\)<br>
+            第一次：u=e^{2x}，dv=sinx dx：\(I=-e^{2x}\cos x+2\int e^{2x}\cos x\,dx\)<br>
+            第二次：\(\int e^{2x}\cos x\,dx=e^{2x}\sin x-2I\)<br>
+            代回：\(I=-e^{2x}\cos x+2e^{2x}\sin x-4I\)<br>
+            \(5I=e^{2x}(2\sin x-\cos x)\)<br><span class="ans">\(\dfrac{e^{2x}(2\sin x-\cos x)}{5}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">10</span>\(\int x\arctan x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">LIATE</span>u=arctan x，dv=x dx，v=x²/2<br>
+            \(=\dfrac{x^2}{2}\arctan x-\dfrac{1}{2}\int\dfrac{x^2}{1+x^2}\,dx\)<br>
+            \(\dfrac{x^2}{1+x^2}=1-\dfrac{1}{1+x^2}\)<br><span class="ans">\(\dfrac{x^2+1}{2}\arctan
+              x-\dfrac{x}{2}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn h">11</span>\(\int x\tan^2 x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">恆等式+分部</span><br>
+            \(\tan^2 x=\sec^2 x-1\)，\(\int x\sec^2 x\,dx-\int x\,dx\)<br>
+            前者分部（u=x，dv=sec²xdx，v=tanx）：\(x\tan x-\int\tan x\,dx\)<br><span class="ans">\(x\tan x+\ln|\cos
+              x|-\dfrac{x^2}{2}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn h">12</span>\(\int\sec^3 x\,dx\)（重要結果）
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">分部積分</span>u=sec x，dv=sec²x dx，v=tan x<br>
+            \(=\sec x\tan x-\int\sec x\tan^2 x\,dx\)<br>
+            \(=\sec x\tan x-\int\sec x(\sec^2 x-1)\,dx\)<br>
+            \(=\sec x\tan x-\int\sec^3 x\,dx+\int\sec x\,dx\)<br>
+            \(2\int\sec^3 x\,dx=\sec x\tan x+\ln|\sec x+\tan x|\)<br>
+            <span class="ans">\(\dfrac{1}{2}\sec x\tan x+\dfrac{1}{2}\ln|\sec x+\tan x|+C\)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 4. TRIG INTEGRATION ===== -->
+  <div class="sec s4" id="sec4">
+    <div class="sh" onclick="tog0(this)">④ 三角函數積分 <span class="ci">▼</span></div>
+    <div class="sb">
+      <h2 class="sub">A. \(\int\sin^p x\cos^k x\,dx\) 類型</h2>
+      <div class="key">
+        <h4>💡 策略（記住口訣：「奇數留一個，偶數用公式」）</h4>
+        ① \(p\) 奇數：留一個 \(\sin x\) 湊 \(d(\cos x)\)，餘下的 \(\sin^{p-1}x\) 用 \(\sin^2 x=1-\cos^2 x\) 換成 \(\cos x\)，令 \(u=\cos
+        x\)<br>
+        ② \(k\) 奇數：留一個 \(\cos x\) 湊 \(d(\sin x)\)，餘下的 \(\cos^{k-1}x\) 換成 \(\sin x\)，令 \(u=\sin x\)<br>
+        ③ \(p,k\) 均偶：用半角公式 \(\sin^2 x=\dfrac{1-\cos 2x}{2}\)，\(\cos^2 x=\dfrac{1+\cos 2x}{2}\)，\(\sin x\cos
+        x=\dfrac{\sin 2x}{2}\)
+      </div>
+
+      <div class="eg">
+        <div class="eg-t">📌 例題 A1：p 奇數</div>
+        求 \(\int\sin^3 x\cos^2 x\,dx\)
+        <ol class="steps">
+          <li>\(p=3\) 奇，令 \(u=\cos x\)，\(du=-\sin x\,dx\)</li>
+          <li>\(\sin^3 x=(1-\cos^2 x)\sin x\)，代入：\(-\int(1-u^2)u^2\,du=-\int(u^2-u^4)\,du\)</li>
+          <li>\(=-\dfrac{u^3}{3}+\dfrac{u^5}{5}+C=\dfrac{\cos^5 x}{5}-\dfrac{\cos^3 x}{3}+C\)</li>
+        </ol>
+      </div>
+      <div class="eg">
+        <div class="eg-t">📌 例題 A2：p,k 均偶</div>
+        求 \(\int\sin^2 x\cos^2 x\,dx\)
+        <ol class="steps">
+          <li>用 \(\sin x\cos x=\frac{1}{2}\sin 2x\)：\(\sin^2 x\cos^2 x=\frac{1}{4}\sin^2 2x=\frac{1-\cos 4x}{8}\)</li>
+          <li>\(=\int\dfrac{1-\cos 4x}{8}\,dx=\dfrac{x}{8}-\dfrac{\sin 4x}{32}+C\)</li>
+        </ol>
+      </div>
+
+      <div class="pgrid">
+        <div class="pc"><span class="pn e">1</span>\(\int\cos^3 x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>k=3奇，令u=sinx<br><span class="ans">\(\sin x-\dfrac{\sin^3
+              x}{3}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn e">2</span>\(\int\sin^2 x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>半角公式：\(\sin^2 x=\dfrac{1-\cos 2x}{2}\)<br><span
+              class="ans">\(\dfrac{x}{2}-\dfrac{\sin 2x}{4}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn e">3</span>\(\int\cos^4 x\sin x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>p=1奇，令u=cosx，du=−sinx dx<br><span class="ans">\(-\dfrac{\cos^5
+              x}{5}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">4</span>\(\int\sin^4 x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>\(\sin^4 x=\left(\dfrac{1-\cos 2x}{2}\right)^2=\dfrac{1-2\cos
+            2x+\cos^2 2x}{4}\)<br>
+            \(\cos^2 2x=\dfrac{1+\cos 4x}{2}\)<br>
+            展開後逐項積分：<br><span class="ans">\(\dfrac{3x}{8}-\dfrac{\sin 2x}{4}+\dfrac{\sin 4x}{32}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">5</span>\(\int\sin^5 x\cos^3 x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>k=3奇，令u=sinx：\(\cos^3 x=(1-\sin^2 x)\cos x\)<br>
+            \(=\int u^5(1-u^2)\,du\)<br><span class="ans">\(\dfrac{\sin^6 x}{6}-\dfrac{\sin^8 x}{8}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">6</span>\(\int\sin 2x\cos 3x\,dx\)（積化和差）
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>積化和差：\(\sin 2x\cos 3x=\dfrac{1}{2}[\sin
+            5x+\sin(-x)]=\dfrac{1}{2}(\sin 5x-\sin x)\)<br>
+            <span class="ans">\(-\dfrac{\cos 5x}{10}+\dfrac{\cos x}{2}+C\)</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="sub">B. \(\int\tan^m x\sec^n x\,dx\) 類型</h2>
+      <div class="pgrid">
+        <div class="pc"><span class="pn e">7</span>\(\int\tan^3 x\sec^3 x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>m=3奇，令u=secx，du=secx tanx dx<br>
+            \(\tan^3 x\sec^3 x=\tan^2 x\sec^2 x\cdot(\sec x\tan x)=(\sec^2 x-1)\sec^2 x\cdot(\sec x\tan x)\)<br>
+            \(=\int(u^2-1)u^2\,du=\dfrac{u^5}{5}-\dfrac{u^3}{3}+C\)<br>
+            <span class="ans">\(\dfrac{\sec^5 x}{5}-\dfrac{\sec^3 x}{3}+C\)</span>
+          </div>
+        </div>
+        <div class="pc"><span class="pn e">8</span>\(\int\tan x\sec^2 x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>n=2偶，令u=tanx，du=sec²x dx<br><span class="ans">\(\dfrac{\tan^2
+              x}{2}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">9</span>\(\int\tan^4 x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>\(\tan^4 x=\tan^2 x(\sec^2 x-1)=\tan^2 x\sec^2 x-\tan^2 x\)<br>
+            \(=\int\tan^2 x\sec^2 x\,dx-\int(\sec^2 x-1)\,dx\)<br><span class="ans">\(\dfrac{\tan^3 x}{3}-\tan
+              x+x+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">10</span>\(\int\tan^3 x\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>\(\tan^3 x=\tan x(\sec^2 x-1)=\tan x\sec^2 x-\tan x\)<br>
+            前者令u=tanx；後者用公式<br><span class="ans">\(\dfrac{\tan^2 x}{2}+\ln|\cos x|+C\)</span>（即 \(\frac{1}{2}\tan^2
+            x-\ln|\sec x|+C\)）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 5. TRIG SUBSTITUTION ===== -->
+  <div class="sec s5" id="sec5">
+    <div class="sh" onclick="tog0(this)">⑤ 三角代換 <span class="ci">▼</span></div>
+    <div class="sb">
+      <div class="fbox">
+        <table class="formula-table">
+          <tr>
+            <th>見到</th>
+            <th>令</th>
+            <th>化簡結果</th>
+          </tr>
+          <tr>
+            <td>\(\sqrt{a^2-x^2}\)</td>
+            <td>\(x=a\sin\theta\)，\(dx=a\cos\theta\,d\theta\)</td>
+            <td>\(\sqrt{a^2-x^2}=a\cos\theta\)</td>
+          </tr>
+          <tr>
+            <td>\(\sqrt{a^2+x^2}\)</td>
+            <td>\(x=a\tan\theta\)，\(dx=a\sec^2\theta\,d\theta\)</td>
+            <td>\(\sqrt{a^2+x^2}=a\sec\theta\)</td>
+          </tr>
+          <tr>
+            <td>\(\sqrt{x^2-a^2}\)</td>
+            <td>\(x=a\sec\theta\)，\(dx=a\sec\theta\tan\theta\,d\theta\)</td>
+            <td>\(\sqrt{x^2-a^2}=a\tan\theta\)</td>
+          </tr>
+        </table>
+        完成積分後要用直角三角形把 \(\theta\) 回代成 \(x\)。
+      </div>
+
+      <div class="eg">
+        <div class="eg-t">📌 例題：\(\sqrt{a^2-x^2}\) 型</div>
+        求 \(\int\dfrac{1}{\sqrt{9-x^2}}\,dx\)
+        <ol class="steps">
+          <li>令 \(x=3\sin\theta\)，\(dx=3\cos\theta\,d\theta\)，\(\sqrt{9-x^2}=3\cos\theta\)</li>
+          <li>\(=\int\dfrac{3\cos\theta\,d\theta}{3\cos\theta}=\theta+C\)</li>
+          <li>\(\sin\theta=x/3\Rightarrow\theta=\arcsin(x/3)\)</li>
+          <li>答案：\(\arcsin\dfrac{x}{3}+C\)（直接套公式也可）</li>
+        </ol>
+      </div>
+
+      <div class="pgrid">
+        <div class="pc"><span class="pn e">1</span>\(\int\dfrac{dx}{\sqrt{4-x^2}}\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="ans">\(\arcsin\dfrac{x}{2}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn e">2</span>\(\int\dfrac{dx}{9+x^2}\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="ans">\(\dfrac{1}{3}\arctan\dfrac{x}{3}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">3</span>\(\int\sqrt{4-x^2}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>令 \(x=2\sin\theta\)，\(dx=2\cos\theta\,d\theta\)<br>
+            \(=4\int\cos^2\theta\,d\theta=2\theta+\sin 2\theta+C\)<br>
+            \(\sin 2\theta=2\sin\theta\cos\theta=\dfrac{x\sqrt{4-x^2}}{2}\)，\(\theta=\arcsin(x/2)\)<br>
+            <span class="ans">\(2\arcsin\dfrac{x}{2}+\dfrac{x\sqrt{4-x^2}}{2}+C\)</span>
+          </div>
+        </div>
+        <div class="pc"><span class="pn m">4</span>\(\int\dfrac{dx}{\sqrt{9-4x^2}}\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>改寫：\(\sqrt{9-(2x)^2}\)，令 \(u=2x\)<br>
+            \(=\dfrac{1}{2}\int\dfrac{du}{\sqrt{9-u^2}}\)<br><span
+              class="ans">\(\dfrac{1}{2}\arcsin\dfrac{2x}{3}+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">5</span>\(\int\dfrac{dx}{(1+x^2)^2}\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>令
+            \(x=\tan\theta\)，\(dx=\sec^2\theta\,d\theta\)，\((1+x^2)^2=\sec^4\theta\)<br>
+            \(=\int\dfrac{\sec^2\theta}{\sec^4\theta}\,d\theta=\int\cos^2\theta\,d\theta=\dfrac{\theta}{2}+\dfrac{\sin
+            2\theta}{4}+C\)<br>
+            \(\sin 2\theta=\dfrac{2x}{1+x^2}\)（三角形得）<br>
+            <span class="ans">\(\dfrac{\arctan x}{2}+\dfrac{x}{2(1+x^2)}+C\)</span>
+          </div>
+        </div>
+        <div class="pc"><span class="pn h">6</span>\(\int\dfrac{dx}{\sqrt{x^2-8x+25}}\)（需配方）
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>\(x^2-8x+25=(x-4)^2+9\)，令 \(u=x-4\)<br>
+            \(=\int\dfrac{du}{\sqrt{u^2+9}}\)，令 \(u=3\tan\theta\)<br>
+            \(=\int\dfrac{3\sec^2\theta}{3\sec\theta}\,d\theta=\int\sec\theta\,d\theta=\ln|\sec\theta+\tan\theta|+C\)<br>
+            \(\sec\theta=\dfrac{\sqrt{u^2+9}}{3}\)，\(\tan\theta=\dfrac{u}{3}\)<br>
+            <span class="ans">\(\ln\!\left(\sqrt{x^2-8x+25}+(x-4)\right)+C\)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 6. PARTIAL FRACTIONS ===== -->
+  <div class="sec s6" id="sec6">
+    <div class="sh" onclick="tog0(this)">⑥ 部分分式（Partial Fractions） <span class="ci">▼</span></div>
+    <div class="sb">
+      <div class="theory">
+        <h3>前提：若 deg P ≥ deg Q，必須先做長除法！</h3>
+        分解類型：線性因子 \((ax+b)\) → \(\dfrac{A}{ax+b}\)；重複因子 \((ax+b)^2\) → \(\dfrac{A}{ax+b}+\dfrac{B}{(ax+b)^2}\)；不可約二次
+        \((x^2+bx+c)\) → \(\dfrac{Ax+B}{x^2+bx+c}\)
+      </div>
+
+      <div class="eg">
+        <div class="eg-t">📌 例題</div>
+        求 \(\int\dfrac{x^2-x+2}{x(x-2)^2}\,dx\)（公開試 1994 AL）
+        <ol class="steps">
+          <li>設 \(\dfrac{x^2-x+2}{x(x-2)^2}=\dfrac{A}{x}+\dfrac{B}{x-2}+\dfrac{C}{(x-2)^2}\)</li>
+          <li>\(x^2-x+2=A(x-2)^2+Bx(x-2)+Cx\)</li>
+          <li>\(x=0\)：\(2=4A\Rightarrow A=\frac{1}{2}\)；\(x=2\)：\(4=2C\Rightarrow C=2\)</li>
+          <li>比較 \(x^2\) 係數：\(1=A+B\Rightarrow B=\frac{1}{2}\)</li>
+          <li>答案：\(\dfrac{1}{2}\ln|x|+\dfrac{1}{2}\ln|x-2|-\dfrac{2}{x-2}+C\)</li>
+        </ol>
+      </div>
+
+      <div class="pgrid">
+        <div class="pc"><span class="pn e">1</span>\(\int\dfrac{1}{x^2-1}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span
+              class="stag">解法</span>\(\dfrac{1}{(x-1)(x+1)}=\dfrac{1/2}{x-1}-\dfrac{1/2}{x+1}\)<br><span
+              class="ans">\(\dfrac{1}{2}\ln\left|\dfrac{x-1}{x+1}\right|+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn e">2</span>\(\int\dfrac{5x-1}{(x+1)(x-2)}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>\(5x-1=A(x-2)+B(x+1)\)<br>
+            \(x=-1\)：\(-6=-3A\Rightarrow A=2\)；\(x=2\)：\(9=3B\Rightarrow B=3\)<br><span
+              class="ans">\(2\ln|x+1|+3\ln|x-2|+C\)</span></div>
+        </div>
+        <div class="pc"><span class="pn m">3</span>\(\int\dfrac{x^2+1}{x(x^2+4)}\,dx\)
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>\(\dfrac{x^2+1}{x(x^2+4)}=\dfrac{A}{x}+\dfrac{Bx+C}{x^2+4}\)<br>
+            \(x=0\)：\(1=4A\Rightarrow A=1/4\)；比較 \(x^2\)：\(1=A+B\Rightarrow B=3/4\)；比較 \(x\)：\(C=0\)<br>
+            <span class="ans">\(\dfrac{1}{4}\ln|x|+\dfrac{3}{8}\ln(x^2+4)+C\)</span>
+          </div>
+        </div>
+        <div class="pc"><span class="pn m">4</span>\(\int\dfrac{x^3+2}{x^2-1}\,dx\)（需長除法）
+          <button class="tbtn" onclick="tog(this)">答案</button>
+          <div class="sol"><span class="stag">解法</span>長除法：\(\dfrac{x^3+2}{x^2-1}=x+\dfrac{x+2}{x^2-1}\)<br>
+            \(\dfrac{x+2}{(x-1)(x+1)}=\dfrac{3/2}{x-1}-\dfrac{1/2}{x+1}\)<br>
+            <span class="ans">\(\dfrac{x^2}{2}+\dfrac{3}{2}\ln|x-1|-\dfrac{1}{2}\ln|x+1|+C\)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 7. PAST PAPER QUESTIONS ===== -->
+  <div class="sec s7" id="sec7">
+    <div class="sh" onclick="tog0(this)">📝 歷屆公開試真題（完整詳解） <span class="ci">▼</span></div>
+    <div class="sb">
+      <div class="theory">
+        <h3>老師提示：公開試積分題型分析</h3>
+        DSE M2 積分題通常分三類：① 直接求積分；② 先微分再積分（"Show that" + "Hence find"）；③ 求曲線方程（逆微分）。第③類最常見，必須掌握代入初始條件求 \(C\)。
+      </div>
+
+      <h2 class="sub">A. 直接求積分類</h2>
+      <div class="pgrid">
+        <!-- Q1 1979 -->
+        <div class="pc"><span class="pn p">1</span><span class="pp-badge">1979 CE</span>
+          利用 \(\sin 3\theta=3\sin\theta-4\sin^3\theta\)，求 \(\int 4\sin^3\theta\,d\theta\)
+          <button class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol">
+            <span class="stag">解法</span><span class="mtag">三角恆等式</span><br>
+            由 \(\sin 3\theta=3\sin\theta-4\sin^3\theta\)，移項得：<br>
+            \(4\sin^3\theta=3\sin\theta-\sin 3\theta\)<br>
+            \(\int 4\sin^3\theta\,d\theta=\int(3\sin\theta-\sin 3\theta)\,d\theta\)<br>
+            \(=3\int\sin\theta\,d\theta-\int\sin 3\theta\,d\theta\)<br>
+            \(=-3\cos\theta-\left(-\dfrac{\cos 3\theta}{3}\right)+C\)<br>
+            <span class="ans">\(-3\cos\theta+\dfrac{1}{3}\cos 3\theta+C\)</span>
+          </div>
+        </div>
+
+        <!-- Q2 1989 CE -->
+        <div class="pc"><span class="pn p">2</span><span class="pp-badge">1989 CE</span>
+          (a) 求 \(\int\cos^2 2x\,dx\)；(b) 利用 (a) 的結果，求 \(\int\sin^2 2x\,dx\)
+          <button class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol">
+            <span class="stag">解法</span><span class="mtag">半角公式</span><br>
+            <b>(a)</b> \(\cos^2 2x=\dfrac{1+\cos 4x}{2}\)<br>
+            \(\int\cos^2 2x\,dx=\int\dfrac{1+\cos 4x}{2}\,dx=\dfrac{x}{2}+\dfrac{\sin 4x}{8}+C\)<br><br>
+            <b>(b)</b> \(\sin^2 2x=1-\cos^2 2x\)<br>
+            \(\int\sin^2 2x\,dx=\int(1-\cos^2 2x)\,dx=x-\left(\dfrac{x}{2}+\dfrac{\sin 4x}{8}\right)+C\)<br>
+            <span class="ans">(a) \(\dfrac{x}{2}+\dfrac{\sin 4x}{8}+C\)；(b) \(\dfrac{x}{2}-\dfrac{\sin 4x}{8}+C\)</span>
+          </div>
+        </div>
+
+        <!-- Q3 1990 CE substitution -->
+        <div class="pc"><span class="pn p">3</span><span class="pp-badge">1990 CE</span>
+          利用代換 \(u=\sin^2 x\)，求 \(\int\dfrac{\sin x\cos x}{\sqrt{9\sin^2 x+4\cos^2 x}}\,dx\)
+          <button class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol">
+            <span class="stag">解法</span><span class="mtag">換元法</span><br>
+            令 \(u=\sin^2 x\)，\(du=2\sin x\cos x\,dx\)，即 \(\sin x\cos x\,dx=\dfrac{du}{2}\)<br>
+            分母：\(\sqrt{9\sin^2 x+4\cos^2 x}=\sqrt{9\sin^2 x+4(1-\sin^2 x)}=\sqrt{5\sin^2 x+4}=\sqrt{5u+4}\)<br>
+            \(\int\dfrac{\sin x\cos x}{\sqrt{9\sin^2 x+4\cos^2
+            x}}\,dx=\int\dfrac{1}{\sqrt{5u+4}}\cdot\dfrac{du}{2}\)<br>
+            \(=\dfrac{1}{2}\cdot\dfrac{2\sqrt{5u+4}}{5}+C=\dfrac{\sqrt{5u+4}}{5}+C\)<br>
+            回代 \(u=\sin^2 x\)：<br>
+            <span class="ans">\(\dfrac{1}{5}\sqrt{5\sin^2 x+4}+C\)</span>
+          </div>
+        </div>
+
+        <!-- Q4 1994 AL tan^3 -->
+        <div class="pc"><span class="pn p">4</span><span class="pp-badge">1994 AL</span>
+          求 \(\int\tan^3 x\,dx\)
+          <button class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol">
+            <span class="stag">解法</span><span class="mtag">三角積分</span><br>
+            \(\tan^3 x=\tan x\cdot\tan^2 x=\tan x(\sec^2 x-1)\)<br>
+            \(\int\tan^3 x\,dx=\int\tan x\sec^2 x\,dx-\int\tan x\,dx\)<br>
+            對於 \(\int\tan x\sec^2 x\,dx\)：令 \(u=\tan x\)，\(du=\sec^2 x\,dx\)，得 \(\dfrac{\tan^2 x}{2}\)<br>
+            對於 \(\int\tan x\,dx=-\ln|\cos x|\)<br>
+            <span class="ans">\(\dfrac{1}{2}\tan^2 x+\ln|\cos x|+C\)</span>
+          </div>
+        </div>
+
+        <!-- Q5 1999 CE -->
+        <div class="pc"><span class="pn p">5</span><span class="pp-badge">1999 CE</span>
+          求 \(\int x(x+2)^{99}\,dx\)
+          <button class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol">
+            <span class="stag">解法</span><span class="mtag">換元（需回代 x）</span><br>
+            令 \(u=x+2\)，則 \(x=u-2\)，\(dx=du\)<br>
+            \(\int(u-2)u^{99}\,du=\int(u^{100}-2u^{99})\,du\)<br>
+            \(=\dfrac{u^{101}}{101}-\dfrac{2u^{100}}{100}+C=\dfrac{(x+2)^{101}}{101}-\dfrac{(x+2)^{100}}{50}+C\)<br>
+            <span class="ans">\(\dfrac{(x+2)^{101}}{101}-\dfrac{(x+2)^{100}}{50}+C\)</span>
+          </div>
+        </div>
+
+        <!-- Q6 2007 AL parts -->
+        <div class="pc"><span class="pn p">6</span><span class="pp-badge">2007 AL</span>
+          用分部積分法求 \(\int e^x\sin x\,dx\)
+          <button class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol">
+            <span class="stag">解法</span><span class="mtag">分部積分（循環型）</span><br>
+            設 \(I=\int e^x\sin x\,dx\)<br>
+            <b>第一次：</b>令 \(u=\sin x\)，\(dv=e^x\,dx\)，\(v=e^x\)，\(du=\cos x\,dx\)<br>
+            \(I=e^x\sin x-\int e^x\cos x\,dx\quad\cdots(1)\)<br>
+            <b>第二次：</b>對 \(\int e^x\cos x\,dx\)，令 \(u=\cos x\)，\(dv=e^x\,dx\)：<br>
+            \(\int e^x\cos x\,dx=e^x\cos x+\int e^x\sin x\,dx=e^x\cos x+I\quad\cdots(2)\)<br>
+            代 (2) 入 (1)：\(I=e^x\sin x-(e^x\cos x+I)=e^x\sin x-e^x\cos x-I\)<br>
+            \(2I=e^x(\sin x-\cos x)\)<br>
+            <span class="ans">\(\dfrac{e^x(\sin x-\cos x)}{2}+C\)</span>
+          </div>
+        </div>
+
+        <!-- Q7 2009 CE -->
+        <div class="pc"><span class="pn p">7</span><span class="pp-badge">2009 CE</span>
+          求 (a) \(\int(4x+1)^2\,dx\)，(b) \(\int\sin 3\theta\cos\theta\,d\theta\)
+          <button class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol">
+            <span class="stag">解法</span><br>
+            <b>(a)</b> 展開：\((4x+1)^2=16x^2+8x+1\)<br>
+            \(=\dfrac{16x^3}{3}+4x^2+x+C\)　 或令 \(u=4x+1\)：\(\dfrac{(4x+1)^3}{12}+C\)<br><br>
+            <b>(b)</b> 積化和差：\(\sin
+            3\theta\cos\theta=\dfrac{1}{2}[\sin(3\theta+\theta)+\sin(3\theta-\theta)]=\dfrac{1}{2}(\sin 4\theta+\sin
+            2\theta)\)<br>
+            \(\int\sin 3\theta\cos\theta\,d\theta=\dfrac{1}{2}\int(\sin 4\theta+\sin 2\theta)\,d\theta\)<br>
+            \(=\dfrac{1}{2}\left[-\dfrac{\cos 4\theta}{4}-\dfrac{\cos 2\theta}{2}\right]+C\)<br>
+            <span class="ans">(a) \(\dfrac{(4x+1)^3}{12}+C\)；(b) \(-\dfrac{\cos 4\theta}{8}-\dfrac{\cos
+              2\theta}{4}+C\)</span>
+          </div>
+        </div>
+
+        <!-- Q8 2012 DSE -->
+        <div class="pc"><span class="pn p">8</span><span class="pp-badge">2012 DSE</span>
+          (a) 求 \(\int\dfrac{x+1}{x}\,dx\)；(b) 利用代換 \(u=x^2-1\)，求 \(\int\dfrac{x^3}{x^2-1}\,dx\)
+          <button class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol">
+            <span class="stag">解法</span><br>
+            <b>(a)</b> 分拆：\(\dfrac{x+1}{x}=1+\dfrac{1}{x}\)<br>
+            \(\int\left(1+\dfrac{1}{x}\right)dx=x+\ln|x|+C\)<br><br>
+            <b>(b)</b> 令 \(u=x^2-1\)，\(du=2x\,dx\)，\(x^2=u+1\)<br>
+            \(\int\dfrac{x^3}{x^2-1}\,dx=\int\dfrac{x^2\cdot
+            x\,dx}{x^2-1}=\int\dfrac{(u+1)}{u}\cdot\dfrac{du}{2}=\dfrac{1}{2}\int\left(1+\dfrac{1}{u}\right)du\)<br>
+            \(=\dfrac{1}{2}(u+\ln|u|)+C=\dfrac{x^2-1}{2}+\dfrac{1}{2}\ln|x^2-1|+C\)<br>
+            <span class="ans">(a) \(x+\ln|x|+C\)；(b) \(\dfrac{1}{2}(x^2-1)+\dfrac{1}{2}\ln|x^2-1|+C\)</span>
+          </div>
+        </div>
+
+        <!-- Q9 2015 DSE -->
+        <div class="pc"><span class="pn p">9</span><span class="pp-badge">2015 DSE</span>
+          (a) 用分部積分法求 \(\int x^2\ln x\,dx\)；(b) 曲線 \(\Gamma\) 過點 \((1,4)\)，斜率為 \(9x^2\ln x\)，求 \(\Gamma\) 的方程。
+          <button class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol">
+            <span class="stag">解法</span><span class="mtag">分部積分 + 逆微分</span><br>
+            <b>(a)</b> 令 \(u=\ln x\)，\(dv=x^2\,dx\)，\(v=\dfrac{x^3}{3}\)，\(du=\dfrac{dx}{x}\)<br>
+            \(\int x^2\ln x\,dx=\dfrac{x^3}{3}\ln x-\int\dfrac{x^3}{3}\cdot\dfrac{1}{x}\,dx=\dfrac{x^3}{3}\ln
+            x-\dfrac{1}{3}\int x^2\,dx\)<br>
+            \(=\dfrac{x^3}{3}\ln x-\dfrac{x^3}{9}+C\)<br><br>
+            <b>(b)</b> \(y=\int 9x^2\ln x\,dx=9\int x^2\ln x\,dx=9\left(\dfrac{x^3}{3}\ln
+            x-\dfrac{x^3}{9}\right)+C=3x^3\ln x-x^3+C\)<br>
+            代入 \((1,4)\)：\(4=3(1)\ln 1-1+C=0-1+C\Rightarrow C=5\)<br>
+            <span class="ans">(a) \(\dfrac{x^3}{3}\ln x-\dfrac{x^3}{9}+C\)；(b) \(y=3x^3\ln x-x^3+5\)</span>
+          </div>
+        </div>
+
+        <!-- Q10 2018 DSE -->
+        <div class="pc"><span class="pn p">10</span><span class="pp-badge">2018 DSE</span>
+          (a) 用換元法求 \(\int x^3\sqrt{1+x^2}\,dx\)；(b) 曲線 \(\Gamma\) 的斜率為 \(15x^3\sqrt{1+x^2}\)，\(y\) 截距為 \(2\)，求
+          \(\Gamma\) 的方程。
+          <button class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol">
+            <span class="stag">解法</span><span class="mtag">換元（回代 x）+ 逆微分</span><br>
+            <b>(a)</b> 令 \(u=1+x^2\)，\(du=2x\,dx\)，\(x^2=u-1\)<br>
+            \(x^3\,dx=x^2\cdot x\,dx=(u-1)\cdot\dfrac{du}{2}\)<br>
+            \(\int x^3\sqrt{1+x^2}\,dx=\int(u-1)\sqrt{u}\cdot\dfrac{du}{2}=\dfrac{1}{2}\int(u^{3/2}-u^{1/2})\,du\)<br>
+            \(=\dfrac{1}{2}\left[\dfrac{2u^{5/2}}{5}-\dfrac{2u^{3/2}}{3}\right]+C=\dfrac{(1+x^2)^{5/2}}{5}-\dfrac{(1+x^2)^{3/2}}{3}+C\)<br><br>
+            <b>(b)</b> \(y=15\int
+            x^3\sqrt{1+x^2}\,dx=15\left[\dfrac{(1+x^2)^{5/2}}{5}-\dfrac{(1+x^2)^{3/2}}{3}\right]+C\)<br>
+            \(=3(1+x^2)^{5/2}-5(1+x^2)^{3/2}+C\)<br>
+            代入 \(x=0\)，\(y=2\)：\(3(1)^{5/2}-5(1)^{3/2}+C=3-5+C=-2+C=2\Rightarrow C=4\)<br>
+            <span class="ans">(a) \(\dfrac{(1+x^2)^{5/2}}{5}-\dfrac{(1+x^2)^{3/2}}{3}+C\)；(b)
+              \(y=3(1+x^2)^{5/2}-5(1+x^2)^{3/2}+4\)</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="sub">B. 求曲線方程類（逆微分）</h2>
+      <div class="pgrid">
+        <!-- 1993 CE -->
+        <div class="pc"><span class="pn p">11</span><span class="pp-badge">1993 CE</span>
+          曲線 \(C\) 上任意一點 \((x,y)\) 的斜率為 \(3x^2-6x-1\)，且 \(C\) 過點 \((1,0)\)。<br>
+          (a) 求 \(C\) 的方程；(b) 求 \(C\) 在 \(y\) 軸截點的切線方程。
+          <button class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol">
+            <span class="stag">解法</span><br>
+            <b>(a)</b> \(y=\int(3x^2-6x-1)\,dx=x^3-3x^2-x+C\)<br>
+            代入 \((1,0)\)：\(0=1-3-1+C\Rightarrow C=3\)<br>
+            \(C\) 的方程：\(y=x^3-3x^2-x+3\)<br><br>
+            <b>(b)</b> \(C\) 截 \(y\) 軸時 \(x=0\)：\(y=0-0-0+3=3\)，交點 \((0,3)\)<br>
+            斜率：\(y'|_{x=0}=0-0-1=-1\)<br>
+            切線：\(y-3=-1(x-0)\)<br>
+            <span class="ans">(a) \(y=x^3-3x^2-x+3\)；(b) \(y=-x+3\)</span>
+          </div>
+        </div>
+
+        <!-- 2013 DSE -->
+        <div class="pc"><span class="pn p">12</span><span class="pp-badge">2013 DSE</span>
+          曲線斜率為 \(e^x-1\)，過點 \((1,e)\)。<br>
+          (a) 求曲線方程；(b) 求曲線在 \(y\) 軸截點的切線方程。
+          <button class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol">
+            <span class="stag">解法</span><br>
+            <b>(a)</b> \(y=\int(e^x-1)\,dx=e^x-x+C\)<br>
+            代入 \((1,e)\)：\(e=e-1+C\Rightarrow C=1\)<br>
+            方程：\(y=e^x-x+1\)<br><br>
+            <b>(b)</b> \(x=0\)：\(y=e^0-0+1=2\)，交點 \((0,2)\)<br>
+            斜率：\(y'|_{x=0}=e^0-1=0\)<br>
+            切線：\(y=2\)（水平線）<br>
+            <span class="ans">(a) \(y=e^x-x+1\)；(b) \(y=2\)</span>
+          </div>
+        </div>
+
+        <!-- 2017 DSE -->
+        <div class="pc"><span class="pn p">13</span><span class="pp-badge">2017 DSE</span>
+          曲線 \(\Gamma\) 過點 \(P(e^3,7)\)，且 \(f'(x)=\dfrac{1}{x}\ln x^2\)（\(x>0\)）。<br>
+          (a) 求 \(\Gamma\) 在 \(P\) 的切線方程；(b) 求 \(\Gamma\) 的方程；(c) 求 \(\Gamma\) 的拐點。
+          <button class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol">
+            <span class="stag">解法</span><span class="mtag">換元+逆微分</span><br>
+            <b>(a)</b> \(f'(e^3)=\dfrac{\ln(e^3)^2}{e^3}=\dfrac{2\ln e^3}{e^3}=\dfrac{6}{e^3}\)<br>
+            切線：\(y-7=\dfrac{6}{e^3}(x-e^3)\)，即 \(6x-e^3y+e^3=0\)<br><br>
+            <b>(b)</b> \(f'(x)=\dfrac{\ln x^2}{x}=\dfrac{2\ln x}{x}\)<br>
+            令 \(u=\ln x\)，\(du=dx/x\)：\(f(x)=\int\dfrac{2\ln x}{x}\,dx=\int 2u\,du=u^2+C=(\ln x)^2+C\)<br>
+            代入 \((e^3,7)\)：\(7=(3)^2+C\Rightarrow C=-2\)<br>
+            \(y=(\ln x)^2-2\)<br><br>
+            <b>(c)</b> \(f'(x)=\dfrac{2\ln x}{x}\)，\(f''(x)=\dfrac{2(1-\ln x)}{x^2}\)<br>
+            \(f''(x)=0\Rightarrow\ln x=1\Rightarrow x=e\)<br>
+            \(x<e\)：\(f''>0\)；\(x>e\)：\(f''<0\)，凹凸性改變，\(f(e)=(1)^2-2=-1\)<br>
+                <span class="ans">(a) \(6x-e^3y+e^3=0\)；(b) \(y=(\ln x)^2-2\)；(c) 拐點 \((e,-1)\)</span>
+          </div>
+        </div>
+
+        <!-- 2019 DSE Q8 -->
+        <div class="pc"><span class="pn p">14</span><span class="pp-badge">2019 DSE</span>
+          \(h'(x)=\dfrac{2x^2-7x+8}{x}\)（\(x>0\)）。<br>
+          (a) \(h(x)\) 是否遞增？解釋。(b) 曲線 \(H\) 過 \((1,3)\)，求 (i) \(H\) 的方程；(ii) \(H\) 的拐點。
+          <button class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol">
+            <span class="stag">解法</span><br>
+            <b>(a)</b> \(h'(x)=\dfrac{2x^2-7x+8}{x}\)，分子 \(2x^2-7x+8\) 的判別式 \(\Delta=49-64=-15<0\)<br>
+              且最高次係數 \(>0\)，故 \(2x^2-7x+8>0\) 對所有 \(x\) 成立。<br>
+              又 \(x>0\)，故 \(h'(x)>0\) 對所有 \(x>0\)，\(h(x)\) 是遞增函數。<br><br>
+              <b>(b)(i)</b> \(h(x)=\int\dfrac{2x^2-7x+8}{x}\,dx=\int\left(2x-7+\dfrac{8}{x}\right)dx\)<br>
+              \(=x^2-7x+8\ln x+C\)<br>
+              代入 \((1,3)\)：\(3=1-7+0+C\Rightarrow C=9\)<br>
+              \(y=x^2-7x+8\ln x+9\)<br><br>
+              <b>(b)(ii)</b> \(h''(x)=2-\dfrac{8}{x^2}\)，令 \(h''(x)=0\)：\(x^2=4\Rightarrow x=2\)（\(x>0\)）<br>
+              \(x\in(0,2)\)：\(h''<0\)；\(x\in(2,\infty)\)：\(h''>0\)，凹凸性改變 ✓<br>
+                \(h(2)=4-14+8\ln 2+9=8\ln 2-1\)<br>
+                <span class="ans">(a) 遞增；(b)(i) \(y=x^2-7x+8\ln x+9\)；(ii) 拐點 \((2,8\ln 2-1)\)</span>
+          </div>
+        </div>
+
+        <!-- 2020 DSE -->
+        <div class="pc"><span class="pn p">15</span><span class="pp-badge">2020 DSE</span>
+          曲線 \(\Gamma\) 過 \((1,2)\)，\(f'(x)=-2x+8\)。<br>
+          (a) 求 \(\Gamma\) 的方程；(b) 設切線 \(L\) 過 \((5,14)\) 且斜率為負，接觸點為 \(P\)，求 (i) \(P\) 的坐標；(ii) \(\Gamma\) 在 \(P\)
+          的法線方程。
+          <button class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol">
+            <span class="stag">解法</span><br>
+            <b>(a)</b> \(f(x)=\int(-2x+8)\,dx=-x^2+8x+C\)<br>
+            代入 \((1,2)\)：\(2=-1+8+C\Rightarrow C=-5\)<br>
+            \(\Gamma\)：\(y=-x^2+8x-5\)<br><br>
+            <b>(b)(i)</b> 設 \(P=(a,-a^2+8a-5)\)，切線斜率 \(=-2a+8\)（需 \(<0\Rightarrow a>4\)）<br>
+              切線過 \((5,14)\)：<br>
+              \(14-(-a^2+8a-5)=(-2a+8)(5-a)\)<br>
+              \(19+a^2-8a=2a^2-18a+40\)<br>
+              \(0=a^2-10a+21=(a-3)(a-7)\)<br>
+              \(a=3\)（斜率 \(=2>0\)，捨）或 \(a=7\)（斜率 \(=-6<0\) ✓）<br>
+                \(P=(7,-49+56-5)=(7,2)\)<br><br>
+                <b>(b)(ii)</b> 法線斜率 \(=\dfrac{1}{6}\)（垂直於切線斜率 \(-6\)）<br>
+                法線：\(y-2=\dfrac{1}{6}(x-7)\)，即 \(x-6y+5=0\)<br>
+                <span class="ans">(a) \(y=-x^2+8x-5\)；(b)(i) \(P=(7,2)\)；(ii) \(x-6y+5=0\)</span>
+          </div>
+        </div>
+
+        <!-- SP DSE -->
+        <div class="pc"><span class="pn p">16</span><span class="pp-badge">SP DSE</span>
+          曲線過 \((0,1)\)，斜率為 \(2x\ln(x^2+1)\)，求曲線方程。
+          <button class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol">
+            <span class="stag">解法</span><span class="mtag">換元+分部積分</span><br>
+            \(y=\int 2x\ln(x^2+1)\,dx\)<br>
+            令 \(u=\ln(x^2+1)\)，\(dv=2x\,dx\)，\(v=x^2\)，\(du=\dfrac{2x}{x^2+1}\,dx\)<br>
+            \(=x^2\ln(x^2+1)-\int\dfrac{2x^3}{x^2+1}\,dx\)<br>
+            \(\dfrac{2x^3}{x^2+1}=2x-\dfrac{2x}{x^2+1}\)（長除），\(\int\dfrac{2x}{x^2+1}\,dx=\ln(x^2+1)\)<br>
+            \(\int\dfrac{2x^3}{x^2+1}\,dx=x^2-\ln(x^2+1)\)<br>
+            \(y=x^2\ln(x^2+1)-(x^2-\ln(x^2+1))+C=(x^2+1)\ln(x^2+1)-x^2+C\)<br>
+            代入 \((0,1)\)：\(1=(1)\ln 1-0+C=C\)<br>
+            <span class="ans">\(y=(x^2+1)\ln(x^2+1)-x^2+1\)</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="sub">C. 1994 AL 部分分式完整題</h2>
+      <div class="pgrid">
+        <div class="pc"><span class="pn p">17</span><span class="pp-badge">1994 AL</span>
+          設 \(\dfrac{x^2-x+2}{x(x-2)^2}=\dfrac{A}{x}+\dfrac{B}{x-2}+\dfrac{C}{(x-2)^2}\)，求 \(A,B,C\) 並積分。
+          <button class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol">
+            <span class="stag">解法</span><span class="mtag">部分分式</span><br>
+            通分：\(x^2-x+2=A(x-2)^2+Bx(x-2)+Cx\)<br>
+            <b>代特殊值：</b><br>
+            \(x=0\)：\(2=4A\Rightarrow A=\dfrac{1}{2}\)<br>
+            \(x=2\)：\(4=2C\Rightarrow C=2\)<br>
+            <b>比較 \(x^2\) 係數：</b>　\(1=A+B\Rightarrow B=\dfrac{1}{2}\)<br>
+            驗算 \(x\) 係數：\(-1=-4A-2B+C=-2-1+2=-1\) ✓<br><br>
+            \(\int\dfrac{x^2-x+2}{x(x-2)^2}\,dx=\int\left(\dfrac{1/2}{x}+\dfrac{1/2}{x-2}+\dfrac{2}{(x-2)^2}\right)dx\)<br>
+            <span
+              class="ans">\(\dfrac{1}{2}\ln|x|+\dfrac{1}{2}\ln|x-2|-\dfrac{2}{x-2}+C\)（\(A=\frac{1}{2},B=\frac{1}{2},C=2\)）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 8. CREATIVE CHALLENGE ===== -->
+
+  <!-- ===== 9. 50 NEW MEDIUM PROBLEMS ===== -->
+  <div class="sec s10" id="sec9">
+    <div class="sh" onclick="tog0(this)">💎 50題全新中難度靈活練習 <span class="new-badge">NEW</span> <span class="ci">▼</span>
+    </div>
+    <div class="sb">
+      <div class="theory">
+        <h3>使用方法：先自行判斷用哪種技巧，寫出答案後再對照詳解</h3>
+        以下50題涵蓋各種「需要多走一步」的形態，每題均附完整解題步驟及驗算。建議每次做10題，完成後核對，找出自己薄弱的環節再針對複習。
+      </div>
+
+      <div class="q-group-label">🔵 換元法進階（Q1–Q10）</div>
+      <div class="pgrid">
+
+        <div class="pc"><span class="pn m">1</span>求 \(\int\dfrac{x}{(x+1)^3}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">換元 u=x+1，回代 x=u−1</span><br>
+            令 \(u=x+1\)，\(x=u-1\)，\(dx=du\)<br>
+            \(=\int\dfrac{u-1}{u^3}\,du=\int(u^{-2}-u^{-3})\,du=-u^{-1}+\dfrac{1}{2}u^{-2}+C\)<br>
+            <span class="ans">\(-\dfrac{1}{x+1}+\dfrac{1}{2(x+1)^2}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">2</span>求 \(\int\sin(2x)\cos(2x)\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">先用恆等式 sinθcosθ=sin2θ/2</span><br>
+            \(\sin2x\cos2x=\dfrac{\sin4x}{2}\)<br>
+            \(=\dfrac{1}{2}\int\sin4x\,dx=-\dfrac{\cos4x}{8}+C\)<br>
+            驗算：\(\dfrac{d}{dx}\!\left(-\dfrac{\cos4x}{8}\right)=\dfrac{\sin4x}{2}=\sin2x\cos2x\) ✓<br>
+            <span class="ans">\(-\dfrac{\cos4x}{8}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">3</span>求 \(\int\dfrac{e^{2x}}{1+e^{2x}}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">分子是分母導數的一半</span><br>
+            令 \(u=1+e^{2x}\)，\(du=2e^{2x}\,dx\)，即 \(e^{2x}\,dx=du/2\)<br>
+            \(=\dfrac{1}{2}\int\dfrac{du}{u}=\dfrac{1}{2}\ln|u|+C\)<br>
+            <span class="ans">\(\dfrac{1}{2}\ln(1+e^{2x})+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">4</span>求 \(\int\dfrac{(\ln x)^4}{x}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">換元 u=lnx</span><br>
+            令 \(u=\ln x\)，\(du=\dfrac{1}{x}\,dx\)<br>
+            \(=\int u^4\,du=\dfrac{u^5}{5}+C\)<br>
+            <span class="ans">\(\dfrac{(\ln x)^5}{5}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">5</span>求 \(\int\dfrac{1}{1+\sqrt{x}}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">換元 u=√x，即 x=u²</span><br>
+            令 \(u=\sqrt{x}\)，\(x=u^2\)，\(dx=2u\,du\)<br>
+            \(=\int\dfrac{2u}{1+u}\,du=2\int\!\left(1-\dfrac{1}{1+u}\right)du=2u-2\ln|1+u|+C\)<br>
+            <span class="ans">\(2\sqrt{x}-2\ln(1+\sqrt{x})+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">6</span>求 \(\int x^5\sqrt{x^3+1}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">換元 u=x³+1，再回代 x³=u−1</span><br>
+            令 \(u=x^3+1\)，\(du=3x^2\,dx\)<br>
+            \(x^5\,dx=x^3\cdot x^2\,dx=(u-1)\cdot\dfrac{du}{3}\)<br>
+            \(=\dfrac{1}{3}\int(u-1)\sqrt{u}\,du=\dfrac{1}{3}\int(u^{3/2}-u^{1/2})\,du\)<br>
+            \(=\dfrac{1}{3}\!\left[\dfrac{2u^{5/2}}{5}-\dfrac{2u^{3/2}}{3}\right]+C\)<br>
+            <span class="ans">\(\dfrac{2(x^3+1)^{5/2}}{15}-\dfrac{2(x^3+1)^{3/2}}{9}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">7</span>求 \(\int\dfrac{x^2}{\sqrt{1-x^3}}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">換元 u=1−x³</span><br>
+            令 \(u=1-x^3\)，\(du=-3x^2\,dx\)<br>
+            \(=-\dfrac{1}{3}\int u^{-1/2}\,du=-\dfrac{2}{3}\sqrt{u}+C\)<br>
+            <span class="ans">\(-\dfrac{2}{3}\sqrt{1-x^3}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">8</span>求 \(\int\sqrt{\sin x}\cdot\cos x\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">換元 u=sinx</span><br>
+            令 \(u=\sin x\)，\(du=\cos x\,dx\)<br>
+            \(=\int u^{1/2}\,du=\dfrac{2}{3}u^{3/2}+C\)<br>
+            <span class="ans">\(\dfrac{2}{3}\sin^{3/2}x+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">9</span>求 \(\int\dfrac{\tan(\ln x)}{x}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">換元 u=lnx</span><br>
+            令 \(u=\ln x\)，\(du=\dfrac{1}{x}\,dx\)<br>
+            \(=\int\tan u\,du=-\ln|\cos u|+C\)<br>
+            <span class="ans">\(-\ln|\cos(\ln x)|+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">10</span>求 \(\int\dfrac{x^3}{(x^2+1)^2}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">先分解分子，再換元</span><br>
+            \(\dfrac{x^3}{(x^2+1)^2}=\dfrac{x(x^2+1)-x}{(x^2+1)^2}=\dfrac{x}{x^2+1}-\dfrac{x}{(x^2+1)^2}\)<br>
+            \(\int\dfrac{x}{x^2+1}\,dx=\dfrac{\ln(x^2+1)}{2}\)（令 \(u=x^2+1\)）<br>
+            \(\int\dfrac{x}{(x^2+1)^2}\,dx\)：令 \(u=x^2+1\)，\(=-\dfrac{1}{2(x^2+1)}\)<br>
+            驗算後：<br>
+            <span class="ans">\(\dfrac{1}{2}\ln(x^2+1)+\dfrac{1}{2(x^2+1)}+C\)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-group-label">🟡 分部積分進階（Q11–Q22）</div>
+      <div class="pgrid">
+
+        <div class="pc"><span class="pn m">11</span>求 \(\int x\sec^2 x\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">LIATE：u=x，dv=sec²xdx，v=tanx</span><br>
+            \(=x\tan x-\int\tan x\,dx=x\tan x+\ln|\cos x|+C\)<br>
+            驗算：\(\frac{d}{dx}[x\tan x+\ln|\cos x|]=\tan x+x\sec^2 x-\tan x=x\sec^2 x\) ✓<br>
+            <span class="ans">\(x\tan x+\ln|\cos x|+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">12</span>求 \(\int(x+1)e^{2x}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">LIATE：u=x+1，dv=e^(2x)dx，v=e^(2x)/2</span><br>
+            \(=\dfrac{(x+1)e^{2x}}{2}-\dfrac{1}{2}\int e^{2x}\,dx=\dfrac{(x+1)e^{2x}}{2}-\dfrac{e^{2x}}{4}+C\)<br>
+            化簡：\(=e^{2x}\!\left[\dfrac{x+1}{2}-\dfrac{1}{4}\right]=\dfrac{e^{2x}(2x+1)}{4}+C\)<br>
+            <span class="ans">\(\dfrac{(2x+1)e^{2x}}{4}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">13</span>求 \(\int x^2\ln x\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">LIATE：u=lnx，dv=x²dx，v=x³/3</span><br>
+            \(=\dfrac{x^3}{3}\ln x-\dfrac{1}{3}\int x^2\,dx=\dfrac{x^3}{3}\ln x-\dfrac{x^3}{9}+C\)<br>
+            <span class="ans">\(\dfrac{x^3}{3}\ln x-\dfrac{x^3}{9}+C\quad\left(=\dfrac{x^3(3\ln
+              x-1)}{9}+C\right)\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">14</span>求 \(\int x\cos\!\left(\dfrac{x}{2}\right)dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">LIATE：u=x，dv=cos(x/2)dx，v=2sin(x/2)</span><br>
+            \(=2x\sin\!\left(\dfrac{x}{2}\right)-2\int\sin\!\left(\dfrac{x}{2}\right)dx\)<br>
+            \(\int\sin(x/2)\,dx=-2\cos(x/2)\)<br>
+            <span class="ans">\(2x\sin\!\dfrac{x}{2}+4\cos\!\dfrac{x}{2}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">15</span>求 \(\int(2x-1)\sin x\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">LIATE：u=2x−1，dv=sinxdx，v=−cosx</span><br>
+            \(=-(2x-1)\cos x+2\int\cos x\,dx\)<br>
+            \(=-(2x-1)\cos x+2\sin x+C\)<br>
+            <span class="ans">\(-(2x-1)\cos x+2\sin x+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">16</span>求 \(\int x^3 e^x\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">DI表（三次分部）</span><br>
+            D列：\(x^3\to3x^2\to6x\to6\to0\)；I列：\(e^x\to e^x\to e^x\to e^x\)<br>
+            符號：\(+,-,+,-\)，對角相乘：<br>
+            \(=x^3e^x-3x^2e^x+6xe^x-6e^x+C\)<br>
+            <span class="ans">\(e^x(x^3-3x^2+6x-6)+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">17</span>求 \(\int x\arctan(2x)\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">LIATE：u=arctan2x，dv=xdx</span><br>
+            \(v=\dfrac{x^2}{2}\)，\(du=\dfrac{2}{1+4x^2}\,dx\)<br>
+            \(=\dfrac{x^2}{2}\arctan2x-\int\dfrac{x^2}{1+4x^2}\,dx\)<br>
+            \(\dfrac{x^2}{1+4x^2}=\dfrac{1}{4}-\dfrac{1}{4(1+4x^2)}\)；\(\int\dfrac{1}{1+4x^2}\,dx=\dfrac{1}{2}\arctan2x\)<br>
+            \(\int\dfrac{x^2}{1+4x^2}\,dx=\dfrac{x}{4}-\dfrac{\arctan2x}{8}\)<br>
+            <span class="ans">\(\dfrac{4x^2+1}{8}\arctan2x-\dfrac{x}{4}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">18</span>求 \(\int(x^2+1)e^{-x}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">分部積分（兩次）</span><br>
+            \(u=x^2+1\)，\(dv=e^{-x}\,dx\)，\(v=-e^{-x}\)<br>
+            \(=-(x^2+1)e^{-x}+2\int xe^{-x}\,dx\)<br>
+            \(\int xe^{-x}\,dx\)：\(u=x\)，\(v=-e^{-x}\)：\(=-xe^{-x}-e^{-x}\)<br>
+            合併：\(-(x^2+1)e^{-x}+2(-xe^{-x}-e^{-x})\)<br>
+            驗算：\(\frac{d}{dx}[-(x^2+2x+3)e^{-x}]=e^{-x}(x^2+1)\) ✓<br>
+            <span class="ans">\(-(x^2+2x+3)e^{-x}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">19</span>求 \(\int\ln(x^2-1)\,dx\)（\(x>1\)）<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">分部+部分分式</span><br>
+            \(u=\ln(x^2-1)\)，\(dv=dx\)，\(v=x\)，\(du=\dfrac{2x}{x^2-1}\,dx\)<br>
+            \(=x\ln(x^2-1)-\int\dfrac{2x^2}{x^2-1}\,dx\)<br>
+            \(\dfrac{2x^2}{x^2-1}=2+\dfrac{2}{x^2-1}=2+\dfrac{1}{x-1}-\dfrac{1}{x+1}\)<br>
+            \(\int\!\left[2+\dfrac{1}{x-1}-\dfrac{1}{x+1}\right]dx=2x+\ln|x-1|-\ln|x+1|\)<br>
+            <span class="ans">\(x\ln(x^2-1)-2x+\ln\!\left|\dfrac{x+1}{x-1}\right|+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">20</span>求 \(\int x\cdot 2^x\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">LIATE：u=x，dv=2^xdx，v=2^x/ln2</span><br>
+            \(=\dfrac{x\cdot 2^x}{\ln2}-\dfrac{1}{\ln2}\int 2^x\,dx=\dfrac{x\cdot
+            2^x}{\ln2}-\dfrac{2^x}{(\ln2)^2}+C\)<br>
+            \(=\dfrac{2^x(x\ln2-1)}{(\ln2)^2}+C\)<br>
+            <span class="ans">\(\dfrac{2^x(x\ln2-1)}{(\ln2)^2}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">21</span>求 \(\int x\sin\!\left(x+\dfrac{\pi}{3}\right)dx\)<button
+            class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">直接分部：將 sin(x+π/3) 視為整體</span><br>
+            \(u=x\)，\(dv=\sin(x+\tfrac{\pi}{3})\,dx\)，\(v=-\cos(x+\tfrac{\pi}{3})\)<br>
+            \(=-x\cos\!\left(x+\dfrac{\pi}{3}\right)+\int\cos\!\left(x+\dfrac{\pi}{3}\right)dx\)<br>
+            驗算：\(\frac{d}{dx}[-x\cos(x+\frac{\pi}{3})+\sin(x+\frac{\pi}{3})]=x\sin(x+\frac{\pi}{3})\) ✓<br>
+            <span class="ans">\(-x\cos\!\!\left(x+\dfrac{\pi}{3}\right)+\sin\!\!\left(x+\dfrac{\pi}{3}\right)+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">22</span>求 \(\int(x^2-2)e^{3x}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">分部積分（兩次）</span><br>
+            \(u=x^2-2\)，\(dv=e^{3x}\,dx\)，\(v=e^{3x}/3\)<br>
+            \(=\dfrac{(x^2-2)e^{3x}}{3}-\dfrac{2}{3}\int xe^{3x}\,dx\)<br>
+            \(\int xe^{3x}\,dx\)：\(=\dfrac{xe^{3x}}{3}-\dfrac{e^{3x}}{9}\)<br>
+            合併：\(\dfrac{(x^2-2)e^{3x}}{3}-\dfrac{2}{3}\!\left[\dfrac{xe^{3x}}{3}-\dfrac{e^{3x}}{9}\right]\)<br>
+            \(=e^{3x}\!\left[\dfrac{x^2-2}{3}-\dfrac{2x}{9}+\dfrac{2}{27}\right]=\dfrac{e^{3x}(9x^2-6x-16)}{27}+C\)<br>
+            <span class="ans">\(\dfrac{e^{3x}(9x^2-6x-16)}{27}+C\)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-group-label">🟢 三角積分進階（Q23–Q32）</div>
+      <div class="pgrid">
+
+        <div class="pc"><span class="pn m">23</span>求 \(\int\sin^2\!\dfrac{x}{2}\cos^2\!\dfrac{x}{2}\,dx\)<button
+            class="tbtn" onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">恆等式化簡</span><br>
+            \(\sin\dfrac{x}{2}\cos\dfrac{x}{2}=\dfrac{\sin x}{2}\)，故<br>
+            \(\sin^2\!\dfrac{x}{2}\cos^2\!\dfrac{x}{2}=\dfrac{\sin^2 x}{4}=\dfrac{1-\cos2x}{8}\)<br>
+            <span class="ans">\(\dfrac{x}{8}-\dfrac{\sin2x}{16}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">24</span>求 \(\int\sin(3x)\sin(x)\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">積化和差：sinAsinB=(cos(A-B)-cos(A+B))/2</span><br>
+            \(\sin3x\sin x=\dfrac{\cos2x-\cos4x}{2}\)<br>
+            \(=\dfrac{1}{2}\int(\cos2x-\cos4x)\,dx\)<br>
+            <span class="ans">\(\dfrac{\sin2x}{4}-\dfrac{\sin4x}{8}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">25</span>求 \(\int\cos(5x)\cos(3x)\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">積化和差：cosAcosB=(cos(A+B)+cos(A-B))/2</span><br>
+            \(\cos5x\cos3x=\dfrac{\cos8x+\cos2x}{2}\)<br>
+            <span class="ans">\(\dfrac{\sin8x}{16}+\dfrac{\sin2x}{4}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">26</span>求 \(\int\sin^2 x\cos^4 x\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">均偶次→半角公式</span><br>
+            \(=({\sin x\cos x})^2\cos^2 x=\dfrac{\sin^2 2x}{4}\cdot\dfrac{1+\cos2x}{2}\)<br>
+            \(=\dfrac{\sin^2 2x(1+\cos2x)}{8}\)<br>
+            \(\int\sin^2 2x\,dx=\dfrac{x}{2}-\dfrac{\sin4x}{8}\)；\(\int\sin^2 2x\cos2x\,dx=\dfrac{\sin^3 2x}{6}\)（令
+            \(u=\sin2x\)）<br>
+            <span class="ans">\(\dfrac{x}{16}-\dfrac{\sin4x}{64}+\dfrac{\sin^3 2x}{48}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">27</span>求 \(\int\sec^4 x\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">n=4偶，令u=tanx</span><br>
+            \(\sec^4 x=(1+\tan^2 x)\sec^2 x\)，令 \(u=\tan x\)，\(du=\sec^2 x\,dx\)<br>
+            \(=\int(1+u^2)\,du=u+\dfrac{u^3}{3}+C\)<br>
+            <span class="ans">\(\tan x+\dfrac{\tan^3 x}{3}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">28</span>求 \(\int\tan^2 x\sec^4 x\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">n=4偶，令u=tanx</span><br>
+            \(\tan^2 x\sec^4 x=\tan^2 x(1+\tan^2 x)\sec^2 x\)，令 \(u=\tan x\)<br>
+            \(=\int u^2(1+u^2)\,du=\dfrac{u^3}{3}+\dfrac{u^5}{5}+C\)<br>
+            <span class="ans">\(\dfrac{\tan^3 x}{3}+\dfrac{\tan^5 x}{5}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">29</span>求 \(\int\dfrac{1}{1+\sin x}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">分子分母乘以 (1−sinx)</span><br>
+            \(\dfrac{1}{1+\sin x}\cdot\dfrac{1-\sin x}{1-\sin x}=\dfrac{1-\sin x}{\cos^2 x}=\sec^2 x-\sec x\tan x\)<br>
+            驗算：\(\frac{d}{dx}[\tan x-\sec x]=\sec^2 x-\sec x\tan x\) ✓<br>
+            <span class="ans">\(\tan x-\sec x+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">30</span>求 \(\int\sin^4 x\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">半角公式兩次</span><br>
+            \(\sin^4 x=\left(\dfrac{1-\cos2x}{2}\right)^2=\dfrac{1-2\cos2x+\cos^2 2x}{4}\)<br>
+            \(\cos^2 2x=\dfrac{1+\cos4x}{2}\)，代入：<br>
+            \(=\dfrac{1}{4}\!\left[\dfrac{3}{2}-2\cos2x+\dfrac{\cos4x}{2}\right]\)<br>
+            <span class="ans">\(\dfrac{3x}{8}-\dfrac{\sin2x}{4}+\dfrac{\sin4x}{32}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">31</span>求 \(\int\cos^4 x\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">半角公式兩次</span><br>
+            \(\cos^4 x=\left(\dfrac{1+\cos2x}{2}\right)^2=\dfrac{1+2\cos2x+\cos^2 2x}{4}\)<br>
+            \(=\dfrac{1}{4}\!\left[\dfrac{3}{2}+2\cos2x+\dfrac{\cos4x}{2}\right]\)<br>
+            <span class="ans">\(\dfrac{3x}{8}+\dfrac{\sin2x}{4}+\dfrac{\sin4x}{32}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">32</span>求 \(\int\cos\!\dfrac{x}{2}\cdot\cos x\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">積化和差</span><br>
+            \(\cos\dfrac{x}{2}\cos
+            x=\dfrac{1}{2}\!\left[\cos\!\left(\dfrac{x}{2}+x\right)+\cos\!\left(\dfrac{x}{2}-x\right)\right]=\dfrac{\cos\frac{3x}{2}+\cos\frac{x}{2}}{2}\)<br>
+            \(=\dfrac{1}{2}\int\!\left[\cos\dfrac{3x}{2}+\cos\dfrac{x}{2}\right]dx\)<br>
+            <span class="ans">\(\dfrac{\sin\frac{3x}{2}}{3}+\sin\dfrac{x}{2}+C\)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-group-label">🟠 三角代換（Q33–Q38）</div>
+      <div class="pgrid">
+
+        <div class="pc"><span class="pn m">33</span>求 \(\int\sqrt{9-x^2}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">令 x=3sinθ</span><br>
+            \(dx=3\cos\theta\,d\theta\)，\(\sqrt{9-x^2}=3\cos\theta\)<br>
+            \(=9\int\cos^2\theta\,d\theta=9\!\left(\dfrac{\theta}{2}+\dfrac{\sin2\theta}{4}\right)+C\)<br>
+            \(\sin2\theta=2\sin\theta\cos\theta=2\cdot\dfrac{x}{3}\cdot\dfrac{\sqrt{9-x^2}}{3}=\dfrac{2x\sqrt{9-x^2}}{9}\)<br>
+            <span class="ans">\(\dfrac{9}{2}\arcsin\dfrac{x}{3}+\dfrac{x\sqrt{9-x^2}}{2}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">34</span>求 \(\int\dfrac{x^2}{\sqrt{9-x^2}}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">令 x=3sinθ</span><br>
+            \(=\int\dfrac{9\sin^2\theta}{3\cos\theta}\cdot3\cos\theta\,d\theta=9\int\sin^2\theta\,d\theta\)<br>
+            \(=9\!\left(\dfrac{\theta}{2}-\dfrac{\sin2\theta}{4}\right)+C=\dfrac{9}{2}\arcsin\dfrac{x}{3}-\dfrac{x\sqrt{9-x^2}}{2}+C\)<br>
+            <span class="ans">\(\dfrac{9}{2}\arcsin\dfrac{x}{3}-\dfrac{x\sqrt{9-x^2}}{2}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">35</span>求 \(\int\dfrac{dx}{(1+x^2)^{3/2}}\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">令 x=tanθ</span><br>
+            \(dx=\sec^2\theta\,d\theta\)，\((1+x^2)^{3/2}=\sec^3\theta\)<br>
+            \(=\int\dfrac{\sec^2\theta}{\sec^3\theta}\,d\theta=\int\cos\theta\,d\theta=\sin\theta+C\)<br>
+            \(\sin\theta=\dfrac{x}{\sqrt{1+x^2}}\)（由直角三角形）<br>
+            <span class="ans">\(\dfrac{x}{\sqrt{1+x^2}}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">36</span>求 \(\int\dfrac{x}{\sqrt{x^2-4}}\,dx\)（\(x>2\)）<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">表面似三角代換，實為換元法！</span><br>
+            令 \(u=x^2-4\)，\(du=2x\,dx\)<br>
+            \(=\dfrac{1}{2}\int u^{-1/2}\,du=\sqrt{u}+C\)<br>
+            <span class="ans">\(\sqrt{x^2-4}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">37</span>求 \(\int\dfrac{dx}{\sqrt{2x-x^2}}\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">配方後識別標準形式</span><br>
+            \(2x-x^2=1-(x-1)^2\)<br>
+            令 \(u=x-1\)，\(du=dx\)<br>
+            \(=\int\dfrac{du}{\sqrt{1-u^2}}=\arcsin u+C\)<br>
+            <span class="ans">\(\arcsin(x-1)+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">38</span>求 \(\int\dfrac{dx}{x^2\sqrt{x^2+1}}\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">令 x=tanθ</span><br>
+            \(dx=\sec^2\theta\,d\theta\)，\(\sqrt{x^2+1}=\sec\theta\)，\(x^2=\tan^2\theta\)<br>
+            \(=\int\dfrac{\sec^2\theta}{\tan^2\theta\cdot\sec\theta}\,d\theta=\int\dfrac{\cos\theta}{\sin^2\theta}\,d\theta\)<br>
+            令 \(t=\sin\theta\)：\(=-\dfrac{1}{\sin\theta}+C=-\csc\theta+C\)<br>
+            \(\sin\theta=\dfrac{x}{\sqrt{x^2+1}}\)，\(\csc\theta=\dfrac{\sqrt{x^2+1}}{x}\)<br>
+            <span class="ans">\(-\dfrac{\sqrt{x^2+1}}{x}+C\)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-group-label">🔴 部分分式進階（Q39–Q44）</div>
+      <div class="pgrid">
+
+        <div class="pc"><span class="pn m">39</span>求 \(\int\dfrac{x+2}{(x-1)(x+3)}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">設待定係數</span><br>
+            設 \(\dfrac{A}{x-1}+\dfrac{B}{x+3}\)，\(x+2=A(x+3)+B(x-1)\)<br>
+            \(x=1\)：\(3=4A\Rightarrow A=\frac{3}{4}\)；\(x=-3\)：\(-1=-4B\Rightarrow B=\frac{1}{4}\)<br>
+            <span class="ans">\(\dfrac{3}{4}\ln|x-1|+\dfrac{1}{4}\ln|x+3|+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">40</span>求 \(\int\dfrac{dx}{x^2-4x+3}\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">分解：(x−1)(x−3)</span><br>
+            \(\dfrac{1}{(x-1)(x-3)}=\dfrac{A}{x-1}+\dfrac{B}{x-3}\)<br>
+            \(x=1\)：\(A=-\frac{1}{2}\)；\(x=3\)：\(B=\frac{1}{2}\)<br>
+            <span class="ans">\(\dfrac{1}{2}\ln\!\left|\dfrac{x-3}{x-1}\right|+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">41</span>求 \(\int\dfrac{x}{(x+1)(x+2)}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">設待定係數</span><br>
+            \(x=A(x+2)+B(x+1)\)<br>
+            \(x=-1\)：\(-1=A\)；\(x=-2\)：\(-2=-B\Rightarrow B=2\)<br>
+            \(=-\ln|x+1|+2\ln|x+2|+C\)<br>
+            <span class="ans">\(\ln\!\dfrac{(x+2)^2}{|x+1|}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">42</span>求 \(\int\dfrac{dx}{(x+1)^2(x-1)}\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">重複線性因子</span><br>
+            設 \(\dfrac{A}{x+1}+\dfrac{B}{(x+1)^2}+\dfrac{C}{x-1}\)<br>
+            \(x=-1\)：\(1=-2B\Rightarrow B=-\frac{1}{2}\)；\(x=1\)：\(1=4C\Rightarrow C=\frac{1}{4}\)<br>
+            \(x^2\)係數：\(A+C=0\Rightarrow A=-\frac{1}{4}\)<br>
+            <span class="ans">\(-\dfrac{1}{4}\ln|x+1|+\dfrac{1}{2(x+1)}+\dfrac{1}{4}\ln|x-1|+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">43</span>求 \(\int\dfrac{x^2+1}{x(x-1)^2}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">重複因子</span><br>
+            設 \(\dfrac{A}{x}+\dfrac{B}{x-1}+\dfrac{C}{(x-1)^2}\)<br>
+            \(x=0\)：\(1=A\)；\(x=1\)：\(2=C\)；\(x^2\)係數：\(A+B=1\Rightarrow B=0\)<br>
+            \(=\int\!\left[\dfrac{1}{x}+\dfrac{2}{(x-1)^2}\right]dx\)<br>
+            <span class="ans">\(\ln|x|-\dfrac{2}{x-1}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">44</span>求 \(\int\dfrac{3x-1}{x^2-x-2}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">分解：(x−2)(x+1)</span><br>
+            \(\dfrac{3x-1}{(x-2)(x+1)}=\dfrac{A}{x-2}+\dfrac{B}{x+1}\)<br>
+            \(x=2\)：\(5=3A\Rightarrow A=\frac{5}{3}\)；\(x=-1\)：\(-4=-3B\Rightarrow B=\frac{4}{3}\)<br>
+            <span class="ans">\(\dfrac{5}{3}\ln|x-2|+\dfrac{4}{3}\ln|x+1|+C\)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-group-label">🟣 綜合靈活題（Q45–Q50）</div>
+      <div class="pgrid">
+
+        <div class="pc"><span class="pn m">45</span>求 \(\int(e^x+1)^2 e^x\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">換元 u=e^x+1</span><br>
+            令 \(u=e^x+1\)，\(du=e^x\,dx\)<br>
+            \(=\int u^2\,du=\dfrac{u^3}{3}+C\)<br>
+            驗算：\(\frac{d}{dx}\!\left[\frac{(e^x+1)^3}{3}\right]=(e^x+1)^2e^x\) ✓<br>
+            <span class="ans">\(\dfrac{(e^x+1)^3}{3}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">46</span>求 \(\int\dfrac{1}{e^x-1}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">乘以 e^(-x)/e^(-x) 再換元</span><br>
+            \(\dfrac{1}{e^x-1}=\dfrac{e^{-x}}{1-e^{-x}}\)<br>
+            令 \(u=1-e^{-x}\)，\(du=e^{-x}\,dx\)：<br>
+            \(=\int\dfrac{du}{u}=\ln|u|+C=\ln(1-e^{-x})+C\)<br>
+            \(=\ln\dfrac{e^x-1}{e^x}+C=\ln(e^x-1)-x+C\)<br>
+            驗算：\(\frac{d}{dx}[\ln(e^x-1)-x]=\frac{e^x}{e^x-1}-1=\frac{1}{e^x-1}\) ✓<br>
+            <span class="ans">\(\ln(e^x-1)-x+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">47</span>求 \(\int\dfrac{1}{x(1+x^3)}\,dx\)（觀察型）<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">關鍵觀察：分拆分子</span><br>
+            驗算 \(\dfrac{1}{x}-\dfrac{x^2}{1+x^3}\)：<br>
+            \(\dfrac{1+x^3-x^3}{x(1+x^3)}=\dfrac{1}{x(1+x^3)}\) ✓<br>
+            故 \(=\int\dfrac{1}{x}\,dx-\int\dfrac{x^2}{1+x^3}\,dx\)<br>
+            後者令 \(u=1+x^3\)，\(du=3x^2\,dx\)：\(\dfrac{\ln(1+x^3)}{3}\)<br>
+            <span class="ans">\(\ln|x|-\dfrac{\ln(1+x^3)}{3}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">48</span>求 \(\int\arctan\sqrt{x}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">換元 u=√x 後再分部積分</span><br>
+            令 \(u=\sqrt{x}\)，\(x=u^2\)，\(dx=2u\,du\)<br>
+            \(=2\int u\arctan u\,du\)<br>
+            分部：\(v=\arctan u\)，\(dw=u\,du\)，\(w=u^2/2\)<br>
+            \(=2\!\left[\dfrac{u^2}{2}\arctan u-\int\dfrac{u^2}{2(1+u^2)}\,du\right]\)<br>
+            \(\dfrac{u^2}{1+u^2}=1-\dfrac{1}{1+u^2}\)，\(\int=\dfrac{u}{2}-\dfrac{\arctan u}{2}\)<br>
+            \(=u^2\arctan u-\!\left(u-\arctan u\right)+C=(u^2+1)\arctan u-u+C\)<br>
+            回代 \(u=\sqrt{x}\)：<br>
+            <span class="ans">\((x+1)\arctan\sqrt{x}-\sqrt{x}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">49</span>求 \(\int\sqrt{e^x-1}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">換元 u=√(e^x−1)</span><br>
+            令 \(u=\sqrt{e^x-1}\)，則 \(u^2=e^x-1\)，\(e^x=u^2+1\)<br>
+            兩邊微分：\(2u\,du=e^x\,dx=(u^2+1)\,dx\Rightarrow dx=\dfrac{2u\,du}{u^2+1}\)<br>
+            \(=\int u\cdot\dfrac{2u\,du}{u^2+1}=2\int\!\left(1-\dfrac{1}{1+u^2}\right)du\)<br>
+            \(=2u-2\arctan u+C\)<br>
+            <span class="ans">\(2\sqrt{e^x-1}-2\arctan\!\sqrt{e^x-1}+C\)</span>
+          </div>
+        </div>
+
+        <div class="pc"><span class="pn m">50</span>求 \(\int\dfrac{x^3+2}{x^2-1}\,dx\)<button class="tbtn"
+            onclick="tog(this)">完整解題</button>
+          <div class="sol"><span class="stag">解法</span><span class="mtag">長除法 + 部分分式</span><br>
+            分子次數(3)≥分母次數(2)，先做長除法：<br>
+            \(x^3+2=x(x^2-1)+(x+2)\)，故 \(\dfrac{x^3+2}{x^2-1}=x+\dfrac{x+2}{x^2-1}\)<br>
+            對 \(\dfrac{x+2}{(x-1)(x+1)}\) 做部分分式：設 \(\dfrac{A}{x-1}+\dfrac{B}{x+1}\)<br>
+            \(x=1\)：\(3=2A\Rightarrow A=\frac{3}{2}\)；\(x=-1\)：\(1=-2B\Rightarrow B=-\frac{1}{2}\)<br>
+            \(=\int x\,dx+\dfrac{3}{2}\int\dfrac{dx}{x-1}-\dfrac{1}{2}\int\dfrac{dx}{x+1}\)<br>
+            <span class="ans">\(\dfrac{x^2}{2}+\dfrac{3}{2}\ln|x-1|-\dfrac{1}{2}\ln|x+1|+C\)</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="theory" style="margin-top:18px">
+        <h3>📊 50題方法分布總結</h3>
+        換元法進階（Q1–10）：10題 ｜ 分部積分進階（Q11–22）：12題 ｜ 三角積分進階（Q23–32）：10題 ｜ 三角代換（Q33–38）：6題 ｜ 部分分式進階（Q39–44）：6題 ｜
+        綜合靈活（Q45–50）：6題<br><br>
+        <b>老師最後提示：</b>50題全部答對代表你的不定積分能力已達 DSE M2 Level 5+ 水平。若某一類型連續出錯，立即回到對應章節的方法指南重新閱讀，再重做該類型所有例題。
+      </div>
+    </div>
+  </div>
+
+  </div><!-- end container -->
+
+  <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/contrib/auto-render.min.js"></script>
+  <script>
+    function tog(btn) {
+      var s = btn.nextElementSibling;
+      if (!s.style.display || s.style.display === 'none') {
+        s.style.display = 'block'; btn.textContent = '隱藏解題'; btn.style.background = '#718096';
+      } else { s.style.display = 'none'; btn.textContent = '完整解題' in btn.textContent ? '完整解題' : '答案'; btn.style.background = '#3182ce'; }
+    }
+    function tog0(hdr) {
+      var b = hdr.nextElementSibling, i = hdr.querySelector('.ci');
+      if (!b.style.display || b.style.display === 'block') { b.style.display = 'none'; i.style.transform = 'rotate(-90deg)'; }
+      else { b.style.display = 'block'; i.style.transform = 'rotate(0deg)'; }
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\(', right: '\\)', display: false }
+        ], throwOnError: false
+      });
+      var secs = document.querySelectorAll('[id^="sec"]');
+      var links = document.querySelectorAll('nav a');
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY + 120;
+        secs.forEach(function (s, i) {
+          if (s.offsetTop <= y && (i + 1 === secs.length || secs[i + 1].offsetTop > y)) {
+            links.forEach(function (l) { l.classList.remove('active') });
+            if (links[i]) links[i].classList.add('active');
+          }
+        });
+        document.getElementById('scrollTop').style.display = window.scrollY > 400 ? 'block' : 'none';
+      });
+    });
+  </script>
+</body>
+
+</html>
